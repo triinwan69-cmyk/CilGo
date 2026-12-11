@@ -1,6 +1,6 @@
 {
-  "version": "2.1",
-  "versionCode": 12,
-  "notes": "CilGo v2.1: login pelanggan dan riwayat pemesanan owner.",
+  "version": "2.2",
+  "versionCode": 13,
+  "notes": "CilGo v2.2: ikon mata password.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

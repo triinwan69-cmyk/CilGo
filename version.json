@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "versionCode": 11,
-  "notes": "CilGo v2.0: Kramatmulya tarif patokan tetap Rp25.000.",
+  "version": "2.1",
+  "versionCode": 12,
+  "notes": "CilGo v2.1: login pelanggan dan riwayat pemesanan owner.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

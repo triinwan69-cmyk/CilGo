@@ -1,6 +1,6 @@
 {
-  "version": "2.2",
-  "versionCode": 13,
-  "notes": "CilGo v2.2: ikon mata password.",
+  "version": "2.3",
+  "versionCode": 14,
+  "notes": "CilGo v2.3: link email verifikasi dan reset password membuka aplikasi CilGo.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

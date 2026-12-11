@@ -72,7 +72,10 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.loadUrl("file:///android_asset/index.html");
+        // Bila dibuka dari link email Supabase (cilgo://auth-callback),
+        // teruskan tokennya ke halaman web sebagai hash URL supaya form
+        // password baru / sesi login bisa memprosesnya.
+        webView.loadUrl(authCallbackUrl(getIntent()));
 
         // Notifikasi update di status bar HP: minta izin notifikasi
         // (Android 13+), jadwalkan cek berkala, dan cek sekali sekarang.
@@ -86,6 +89,76 @@ public class MainActivity extends Activity {
         UpdateWorker.schedule(this);
         // Cek update + notifikasi status bar juga dijalankan di onResume,
         // jadi membuka CilGo dari recent apps tetap memicu pemeriksaan.
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String url = authCallbackUrl(intent);
+        if (webView != null && url.contains("#")) {
+            webView.loadUrl(url);
+        }
+    }
+
+    /**
+     * Ubah deep link cilgo://auth-callback#access_token=...&type=recovery
+     * menjadi file:///android_asset/index.html#access_token=...&type=recovery
+     * Hanya parameter auth yang dikenal yang diteruskan, dan nilainya
+     * di-encode ulang. Token tidak pernah ditulis ke log.
+     */
+    private String authCallbackUrl(Intent intent) {
+        String base = "file:///android_asset/index.html";
+        if (intent == null || intent.getData() == null) {
+            return base;
+        }
+        Uri data = intent.getData();
+        if (!"cilgo".equalsIgnoreCase(data.getScheme())
+                || !"auth-callback".equalsIgnoreCase(data.getHost())) {
+            return base;
+        }
+        String[] allowed = {
+                "access_token", "refresh_token", "expires_at", "expires_in",
+                "token_type", "type", "error", "error_code", "error_description"
+        };
+        java.util.Map<String, String> params = new java.util.LinkedHashMap<>();
+        // Parameter bisa datang di query (?...) atau fragment (#...).
+        for (String key : allowed) {
+            String value = data.getQueryParameter(key);
+            if (value != null) {
+                params.put(key, value);
+            }
+        }
+        String fragment = data.getFragment();
+        if (fragment != null) {
+            for (String pair : fragment.split("&")) {
+                int eq = pair.indexOf('=');
+                if (eq <= 0) {
+                    continue;
+                }
+                String key = Uri.decode(pair.substring(0, eq));
+                for (String allowedKey : allowed) {
+                    if (allowedKey.equals(key)) {
+                        params.put(key, Uri.decode(pair.substring(eq + 1)));
+                    }
+                }
+            }
+        }
+        if (params.isEmpty()) {
+            return base;
+        }
+        StringBuilder url = new StringBuilder(base).append('#');
+        boolean first = true;
+        for (java.util.Map.Entry<String, String> entry : params.entrySet()) {
+            if (!first) {
+                url.append('&');
+            }
+            first = false;
+            url.append(Uri.encode(entry.getKey()))
+                    .append('=')
+                    .append(Uri.encode(entry.getValue()));
+        }
+        return url.toString();
     }
 
     private long lastForegroundCheckMs = 0L;
@@ -183,6 +256,12 @@ public class MainActivity extends Activity {
         }
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
         String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase();
+
+        if (scheme.equals("cilgo") && host.equals("auth-callback")) {
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            webView.loadUrl(authCallbackUrl(intent));
+            return true;
+        }
 
         boolean external = scheme.equals("tel")
                 || scheme.equals("sms")

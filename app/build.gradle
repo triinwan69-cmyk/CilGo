@@ -2,6 +2,17 @@ plugins {
     id 'com.android.application'
 }
 
+// Signing key tetap CilGo: keystore disimpan sebagai base64 teks
+// (app/cilgo.keystore.b64) supaya setiap build GitHub Actions memakai
+// sertifikat yang sama. Dengan begitu APK update bisa ditimpa langsung
+// tanpa uninstall versi lama. JANGAN ganti keystore ini; kalau diganti,
+// pelanggan harus uninstall dulu sekali lagi.
+def cilgoKeystore = new File(rootDir, 'app/cilgo-signing.keystore')
+def cilgoKeystoreB64 = new File(rootDir, 'app/cilgo.keystore.b64')
+if (cilgoKeystoreB64.exists()) {
+    cilgoKeystore.bytes = cilgoKeystoreB64.text.replaceAll('\\s', '').decodeBase64()
+}
+
 android {
     namespace 'com.cilgo.app'
     compileSdk 34
@@ -10,16 +21,28 @@ android {
         applicationId "com.cilgo.app"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
+    }
+
+    signingConfigs {
+        cilgo {
+            storeFile cilgoKeystore
+            storePassword 'CilGoTetap2026'
+            keyAlias 'cilgo'
+            keyPassword 'CilGoTetap2026'
+            storeType 'PKCS12'
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.cilgo
         }
         debug {
             minifyEnabled false
+            signingConfig signingConfigs.cilgo
         }
     }
     compileOptions {

@@ -12,4 +12,5 @@ Aplikasi Android WebView sederhana yang membungkus versi web CilGo
 serta link WhatsApp/telepon/Google Maps dibuka ke aplikasi luar.
 
 Build APK debug lewat GitHub Actions: workflow **Build CilGo APK**
-menghasilkan artifact **CilGo-APK** berisi `CilGo.apk`.
+menghasilkan artifact **CilGo-APK** berisi `CilGo.apk` dan release
+`apk-latest` untuk unduhan langsung.

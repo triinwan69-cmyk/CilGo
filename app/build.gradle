@@ -13,6 +13,16 @@ if (cilgoKeystoreB64.exists()) {
     cilgoKeystore.bytes = cilgoKeystoreB64.text.replaceAll('\\s', '').decodeBase64()
 }
 
+// Ikon launcher GoCil: PNG disimpan sebagai base64 teks
+// (app/gocil-icon.png.b64) lalu didekode ke drawable saat build,
+// pola yang sama dengan keystore di atas.
+def gocilIconB64 = new File(rootDir, 'app/gocil-icon.png.b64')
+def gocilIconPng = new File(rootDir, 'app/src/main/res/drawable-nodpi/ic_launcher_image.png')
+if (gocilIconB64.exists()) {
+    gocilIconPng.parentFile.mkdirs()
+    gocilIconPng.bytes = gocilIconB64.text.replaceAll('\\s', '').decodeBase64()
+}
+
 android {
     namespace 'com.cilgo.app'
     compileSdk 34
@@ -21,8 +31,8 @@ android {
         applicationId "com.cilgo.app"
         minSdk 24
         targetSdk 34
-        versionCode 15
-        versionName "2.4"
+        versionCode 16
+        versionName "2.5"
     }
 
     signingConfigs {

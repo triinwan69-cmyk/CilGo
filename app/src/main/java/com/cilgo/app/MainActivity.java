@@ -88,7 +88,7 @@ public class MainActivity extends Activity {
         UpdateChecker.schedulePeriodicCheck(this);
         UpdateWorker.schedule(this);
         // Cek update + notifikasi status bar juga dijalankan di onResume,
-        // jadi membuka CilGo dari recent apps tetap memicu pemeriksaan.
+        // jadi membuka GoCil dari recent apps tetap memicu pemeriksaan.
     }
 
     @Override
@@ -200,8 +200,8 @@ public class MainActivity extends Activity {
                 }
                 updateDialogShownForCode = versionCode;
                 new AlertDialog.Builder(MainActivity.this)
-                        .setTitle("Update CilGo v" + version + " tersedia")
-                        .setMessage("Ada update CilGo terbaru. Izinkan notifikasi "
+                        .setTitle("Update GoCil v" + version + " tersedia")
+                        .setMessage("Ada update GoCil terbaru. Izinkan notifikasi "
                                 + "CilGo supaya pemberitahuan update muncul di "
                                 + "status bar HP, atau download update-nya "
                                 + "sekarang.")

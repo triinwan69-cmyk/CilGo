@@ -26,7 +26,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Pemeriksaan update CilGo yang ringan, tanpa dependensi tambahan.
+ * Pemeriksaan update GoCil yang ringan, tanpa dependensi tambahan.
  *
  * Perbaikan v1.9 (notifikasi status bar tidak muncul di v1.7/v1.8):
  * - Versi lama mencatat "sudah dinotifikasi" SEBELUM notifikasi benar-benar
@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
  *   menahan notifikasi berikutnya. Sekarang catatan hanya ditulis setelah
  *   notifikasi benar-benar terpasang, dan hanya bila izin memang ada.
  * - Pemeriksaan kini jalan setiap aplikasi dibuka/dikembalikan ke depan
- *   (onResume), bukan hanya onCreate, jadi membuka CilGo dari recent apps
+ *   (onResume), bukan hanya onCreate, jadi membuka GoCil dari recent apps
  *   tetap memicu cek update + notifikasi status bar.
  * - Channel baru "cilgo_update_v2" dengan IMPORTANCE_HIGH + badge, karena
  *   importance channel lama tidak bisa dinaikkan dari kode.
@@ -218,7 +218,7 @@ public final class UpdateChecker {
         }
     }
 
-    /** True bila notifikasi CilGo benar-benar boleh tampil di status bar. */
+    /** True bila notifikasi GoCil benar-benar boleh tampil di status bar. */
     public static boolean notificationsAllowed(Context context) {
         try {
             NotificationManager manager = (NotificationManager)
@@ -261,9 +261,9 @@ public final class UpdateChecker {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 NotificationChannel channel = new NotificationChannel(
                         CHANNEL_ID,
-                        "CilGo Update",
+                        "GoCil Update",
                         NotificationManager.IMPORTANCE_HIGH);
-                channel.setDescription("Notifikasi bila ada update aplikasi CilGo");
+                channel.setDescription("Notifikasi bila ada update aplikasi GoCil");
                 channel.setShowBadge(true);
                 channel.enableLights(true);
                 manager.createNotificationChannel(channel);
@@ -277,8 +277,8 @@ public final class UpdateChecker {
                     openDownload,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-            String title = "Update CilGo v" + version + " tersedia";
-            String text = "Ketuk untuk download dan install update CilGo terbaru.";
+            String title = "Update GoCil v" + version + " tersedia";
+            String text = "Ketuk untuk download dan install update GoCil terbaru.";
 
             Notification.Builder builder;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

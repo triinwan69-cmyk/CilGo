@@ -6,7 +6,7 @@ import android.content.Intent;
 
 /**
  * Menerima alarm pemeriksaan update berkala dan peristiwa boot selesai,
- * supaya notifikasi update CilGo tetap muncul di status bar HP walaupun
+ * supaya notifikasi update GoCil tetap muncul di status bar HP walaupun
  * aplikasi sedang tidak dibuka.
  *
  * goAsync() wajib: tanpa itu sistem boleh membunuh proses begitu onReceive

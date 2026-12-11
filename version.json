@@ -1,6 +1,6 @@
 {
-  "version": "1.9",
-  "versionCode": 10,
-  "notes": "CilGo v1.9: notifikasi update di status bar diperbaiki supaya benar-benar muncul.",
+  "version": "2.0",
+  "versionCode": 11,
+  "notes": "CilGo v2.0: Kramatmulya tarif patokan tetap Rp25.000.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

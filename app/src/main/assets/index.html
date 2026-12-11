@@ -627,7 +627,7 @@
 </style>
 <style>
   /* ============================================================
-     CilGo v1.4 — bahasa desain premium terinspirasi Apple/macOS:
+     CilGo v1.5 — bahasa desain premium terinspirasi Apple/macOS:
      kaca buram (glassmorphism), dock melayang, tipografi besar
      bersih, sudut membulat besar, bayangan lembut.
      Lapisan gaya saja — semua fungsi & struktur tetap sama.
@@ -762,19 +762,10 @@
   .hero-proof span{background:rgba(255,255,255,.10);border:1px solid rgba(190,225,255,.32);
     border-radius:999px;padding:8px 14px;
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  /* jendela macOS untuk foto hero */
+  /* foto hero tampil penuh tanpa bar jendela */
   .hero-img{position:relative;transform:none;border-radius:26px;
     border:1px solid rgba(210,235,255,.55);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 36px 80px rgba(0,10,35,.55)}
-  .hero-img::before{content:"";position:absolute;left:0;right:0;top:0;height:40px;z-index:3;
-    background:linear-gradient(180deg,rgba(240,248,255,.34),rgba(240,248,255,.14));
-    -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-    border-bottom:1px solid rgba(255,255,255,.35);
-    background-image:
-      radial-gradient(circle 6px at 24px 20px,#ff5f57 98%,transparent),
-      radial-gradient(circle 6px at 46px 20px,#febc2e 98%,transparent),
-      radial-gradient(circle 6px at 68px 20px,#28c840 98%,transparent),
-      linear-gradient(180deg,rgba(240,248,255,.34),rgba(240,248,255,.14))}
   .hero-img::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
     background:linear-gradient(115deg,rgba(255,255,255,.20) 0%,transparent 34%)}
   .float-card{background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
@@ -782,7 +773,7 @@
     border:1px solid rgba(255,255,255,.9);border-radius:22px;
     box-shadow:inset 0 1px 0 #fff, 0 24px 50px rgba(0,20,55,.38)}
   .float-card .ic{width:44px;height:44px}
-  .fc-base{top:56px;right:14px;z-index:4}
+  .fc-base{top:14px;right:14px;z-index:4}
   .fc-price{z-index:4}
   .quick{margin-top:-92px}
   .quick-card{padding:26px}
@@ -975,7 +966,7 @@
       <span class="badge"><span class="dot"></span> Mangkal di Tamcil · Taman Cilimus, Kuningan</span>
       <div class="wordmark">Cil<span class="go">Go</span></div>
       <p class="hero-tag">Ojeknya Cilimus, <em>siap berangkat.</em></p>
-      <p class="lead">Antar-jemput, antar barang, sampai titip belanja — pesan semudah chat WhatsApp, <b>tanpa download aplikasi, tanpa top-up saldo.</b> Tarif jelas di depan, mulai <b>Rp10.000</b> saja.</p>
+      <p class="lead">Antar-jemput, antar barang, sampai titip belanja — pesan semudah chat WhatsApp lewat <b>aplikasi CilGo yang ringan, tanpa top-up saldo.</b> Tarif jelas di depan, mulai <b>Rp10.000</b> saja.</p>
       <div class="hero-cta">
         <a class="btn btn-sky" href="#pesan">Pesan Ojek Sekarang
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -986,7 +977,7 @@
         </a>
       </div>
       <div class="hero-proof">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tanpa aplikasi</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Aplikasi ringan</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tanpa saldo / top-up</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bayar tunai, transfer, e-wallet, QRIS</span>
       </div>
@@ -1439,7 +1430,7 @@
       <div class="cell big rv">
         <h3>Yang bikin warga <em>balik pesan lagi</em></h3>
         <ul class="check-list">
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Tanpa download aplikasi</b> — cukup halaman ini dan WhatsApp yang sudah ada di HP-mu.</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Aplikasi CilGo ringan</b> — pesan semudah chat WhatsApp, langsung dari HP-mu.</span></li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Tanpa saldo &amp; top-up</b> — bayar setelah sampai, pakai cara yang paling mudah buatmu.</span></li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Tarif jelas sebelum jalan</b> — patokan rute tertulis, dikonfirmasi dulu lewat WhatsApp.</span></li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Driver lokal Cilimus</b> — mangkal di Tamcil, hafal jalan kampung dan gang-gang sekitar sini.</span></li>
@@ -1521,7 +1512,7 @@
         <h3>Deden Syahdani</h3>
         <p><b>Owner/Pemilik: Deden Syahdani</b> — Cilimus, Kabupaten Kuningan, Jawa Barat. CilGo adalah usaha ojek panggilan milik Deden Syahdani, dengan base di Tamcil (Taman Cilimus). Nama <b>CilGo</b> serta logo dan tampilan birunya adalah identitas usaha Deden Syahdani.</p>
         <p class="copyright">Hak cipta © 2026 Deden Syahdani — CilGo. Seluruh hak dilindungi.</p>
-        <p style="margin-top:8px"><span style="display:inline-block;background:var(--sky-soft);color:var(--blue-deep);font-weight:800;font-size:13.5px;padding:6px 13px;border-radius:999px">Versi v1.4</span></p>
+        <p style="margin-top:8px"><span style="display:inline-block;background:var(--sky-soft);color:var(--blue-deep);font-weight:800;font-size:13.5px;padding:6px 13px;border-radius:999px">Versi v1.5</span></p>
       </div>
     </div>
   </section>
@@ -1546,8 +1537,8 @@
     <p class="sec-lead">Belum ketemu jawabannya? Chat saja langsung ke WhatsApp CilGo.</p>
     <div class="faq">
       <details>
-        <summary>Harus download aplikasi dulu?</summary>
-        <p><b>Tidak.</b> Cukup buka halaman ini, tandai titik jemput dan tujuan di peta, lalu order terkirim lewat WhatsApp ke driver. Tidak ada aplikasi tambahan dan tidak ada saldo yang perlu di-top-up.</p>
+        <summary>Bagaimana cara pesan lewat aplikasi CilGo?</summary>
+        <p><b>Gampang.</b> Buka aplikasi CilGo yang ringan di HP-mu, cari atau tandai titik jemput dan tujuan di peta, lalu order terkirim lewat WhatsApp ke driver. Tidak ada saldo yang perlu di-top-up.</p>
       </details>
       <details>
         <summary>Bayarnya bagaimana?</summary>
@@ -1584,7 +1575,7 @@
       <div class="promo-text" id="promoText">🛵 CilGo — Ojek Panggilan Cilimus 🛵
 Butuh antar-jemput, antar barang, atau titip belanja di Cilimus &amp; sekitarnya? Panggil CilGo saja! Mangkal di Tamcil (Taman Cilimus).
 Tarif mulai Rp10.000 (Cilimus–Cinangsi/Kaliaren), Cilimus–Indapatra Rp15.000, Cilimus–Cirendang Rp30.000. Bojong, Caracas, Sampora, Panawuan, Timbang &amp; Sangkanhurip sekitar Rp10.000–Rp12.000 dari Tamcil. Malam hari / hujan deras +Rp5.000 saja.
-Tanpa download aplikasi, tanpa top-up saldo. Bisa bayar tunai, transfer Bank Jago, GoPay, DANA, atau QRIS.
+Aplikasi CilGo ringan, pesan semudah chat WhatsApp, tanpa top-up saldo. Bisa bayar tunai, transfer Bank Jago, GoPay, DANA, atau QRIS.
 Pesan lewat WhatsApp: 0877-2419-2324</div>
       <div class="promo-btns">
         <a class="btn btn-wa" id="shareWa" href="#" target="_blank" rel="noopener">
@@ -1615,7 +1606,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       Cilimus, Kabupaten Kuningan, Jawa Barat<br>
       Hak cipta © 2026 Deden Syahdani — CilGo.<br>
       <span style="font-weight:600;color:var(--muted)">Nama CilGo dan logo/tampilan biru adalah identitas usaha Deden Syahdani.</span><br>
-      <span style="display:inline-block;margin-top:7px;background:var(--sky-soft);color:var(--blue-deep);font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px">CilGo · Versi v1.4</span></div>
+      <span style="display:inline-block;margin-top:7px;background:var(--sky-soft);color:var(--blue-deep);font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px">CilGo · Versi v1.5</span></div>
     </div>
   </footer>
   </div>

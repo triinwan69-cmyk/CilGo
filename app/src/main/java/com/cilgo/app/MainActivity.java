@@ -119,7 +119,8 @@ public class MainActivity extends Activity {
         }
         String[] allowed = {
                 "access_token", "refresh_token", "expires_at", "expires_in",
-                "token_type", "type", "error", "error_code", "error_description"
+                "token_type", "type", "error", "error_code", "error_description",
+                "code", "token_hash"
         };
         java.util.Map<String, String> params = new java.util.LinkedHashMap<>();
         // Parameter bisa datang di query (?...) atau fragment (#...).
@@ -147,7 +148,14 @@ public class MainActivity extends Activity {
         if (params.isEmpty()) {
             return base;
         }
-        StringBuilder url = new StringBuilder(base).append('#');
+        // Query penanda waktu memaksa WebView me-reload halaman. Tanpa ini,
+        // bila CilGo sudah berjalan, loadUrl dengan URL sama yang hanya
+        // hash-nya berubah tidak menjalankan ulang JavaScript, sehingga
+        // token reset password tidak pernah diproses dan pengguna hanya
+        // kembali ke form Masuk lama.
+        StringBuilder url = new StringBuilder(base)
+                .append("?authcb=").append(System.currentTimeMillis())
+                .append('#');
         boolean first = true;
         for (java.util.Map.Entry<String, String> entry : params.entrySet()) {
             if (!first) {

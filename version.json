@@ -1,6 +1,6 @@
 {
-  "version": "1.6",
-  "versionCode": 7,
-  "notes": "CilGo v1.6: menu update aplikasi, notifikasi update tersedia, sekali klik download dan install.",
+  "version": "1.7",
+  "versionCode": 8,
+  "notes": "CilGo v1.7: slide 4 layanan termasuk Antar Dokumen, logo CilGo baru, search Dari dan Tujuan di menu Tarif, notifikasi update di status bar HP.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

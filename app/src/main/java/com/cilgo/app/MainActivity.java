@@ -70,6 +70,17 @@ public class MainActivity extends Activity {
         });
 
         webView.loadUrl("file:///android_asset/index.html");
+
+        // Notifikasi update di status bar HP: minta izin notifikasi
+        // (Android 13+), jadwalkan cek berkala, dan cek sekali sekarang.
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1002);
+        }
+        UpdateChecker.schedulePeriodicCheck(this);
+        UpdateChecker.checkAsync(this);
     }
 
     private boolean handleUrl(Uri uri) {

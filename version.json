@@ -1,6 +1,6 @@
 {
-  "version": "1.7",
-  "versionCode": 8,
-  "notes": "CilGo v1.7: slide 4 layanan termasuk Antar Dokumen, logo CilGo baru, search Dari dan Tujuan di menu Tarif, notifikasi update di status bar HP.",
+  "version": "1.8",
+  "versionCode": 9,
+  "notes": "CilGo v1.8: label slide hero tidak tertutup ikon slide, gambar Antar Dokumen perempuan berjilbab lengan panjang.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

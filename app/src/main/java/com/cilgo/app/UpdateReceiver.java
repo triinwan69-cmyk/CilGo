@@ -25,6 +25,7 @@ public class UpdateReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
             UpdateChecker.schedulePeriodicCheck(context);
+            UpdateWorker.schedule(context);
         }
         final PendingResult pendingResult = goAsync();
         UpdateChecker.checkAsync(context, false, null, new Runnable() {

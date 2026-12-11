@@ -83,6 +83,7 @@ public class MainActivity extends Activity {
                     new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1002);
         }
         UpdateChecker.schedulePeriodicCheck(this);
+        UpdateWorker.schedule(this);
         // Cek update + notifikasi status bar juga dijalankan di onResume,
         // jadi membuka CilGo dari recent apps tetap memicu pemeriksaan.
     }

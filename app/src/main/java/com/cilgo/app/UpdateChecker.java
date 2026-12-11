@@ -132,6 +132,11 @@ public final class UpdateChecker {
         }, "cilgo-update-check").start();
     }
 
+    /** Cek sinkron untuk WorkManager (sudah di thread latar). */
+    public static void checkNowBlocking(Context context) {
+        checkNow(context, false, null);
+    }
+
     private static void checkNow(Context context, boolean foreground,
                                  final Callback callback) {
         HttpURLConnection connection = null;

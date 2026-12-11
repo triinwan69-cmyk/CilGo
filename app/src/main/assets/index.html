@@ -223,6 +223,115 @@
   .attrib{font-size:11.5px;color:var(--muted);padding:0 22px 14px;display:none}
   .attrib a{color:var(--muted)}
 
+  /* ---------- pencarian tempat (seperti Google Maps) ---------- */
+  .place-search{position:relative;z-index:30;margin:0 22px 14px;scroll-margin-top:14px}
+  .search-card{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow-sm);overflow:visible}
+  .search-card:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 16%,transparent)}
+  .search-row{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 16px;min-height:64px;position:relative}
+  .search-row + .search-row{border-top:1.5px solid var(--line)}
+  .search-row .dot-from{width:15px;height:15px;border-radius:50%;border:4.5px solid var(--pin-a);background:#fff;flex:none;box-sizing:border-box}
+  .search-row .dot-to{width:15px;height:15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin-b);flex:none}
+  .search-connector{position:absolute;left:23px;top:52px;height:26px;border-left:3px dotted color-mix(in srgb,var(--muted) 55%,transparent);z-index:1;pointer-events:none}
+  .search-field{flex:1;min-width:0}
+  .search-field label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+  .search-field input{width:100%;border:0;background:transparent;padding:2px 0;font-size:17px;font-weight:700;
+    min-height:30px;outline:none;color:var(--ink);text-overflow:ellipsis}
+  .search-field input::placeholder{color:color-mix(in srgb,var(--muted) 78%,transparent);font-weight:600;font-size:15.5px}
+  .search-field input:focus{box-shadow:none;border:0}
+  .search-clear{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--surface2);color:var(--muted);
+    font-size:19px;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center}
+  .search-clear.show{display:inline-flex}
+  .search-clear:hover{color:var(--ink);background:var(--sky-soft)}
+  .swap-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;
+    border:2px solid var(--line);background:var(--surface);color:var(--blue);display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-sm);transition:transform .25s ease,border-color .15s}
+  .swap-btn:hover{border-color:var(--blue)}
+  .swap-btn:active{transform:translateY(-50%) rotate(180deg)}
+  .swap-btn svg{width:20px;height:20px}
+  .search-row.has-swap{padding-right:68px}
+  .suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:none;max-height:340px;overflow-y:auto}
+  .suggest.open{display:block}
+  .suggest-item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;background:var(--surface);
+    padding:14px 16px;min-height:58px;border-bottom:1px solid var(--line)}
+  .suggest-item:last-child{border-bottom:0}
+  .suggest-item:hover,.suggest-item.active{background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
+  .suggest-item .s-ic{width:36px;height:36px;border-radius:50%;background:var(--sky-soft);color:var(--blue-deep);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .suggest-item .s-ic svg{width:18px;height:18px}
+  .suggest-item .s-main{flex:1;min-width:0}
+  .suggest-item .s-name{display:block;font-weight:800;font-size:15.5px;line-height:1.3}
+  .suggest-item .s-sub{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:1px}
+  .suggest-msg{padding:16px;font-size:14px;line-height:1.6;color:var(--muted);font-weight:600}
+  .suggest-msg b{color:var(--ink)}
+  .suggest-loading{display:flex;gap:10px;align-items:center;padding:14px 16px;color:var(--muted);font-size:14px;font-weight:700}
+  .spinner{width:19px;height:19px;border-radius:50%;border:3px solid var(--sky-soft);border-top-color:var(--blue);
+    animation:spin .7s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .search-status{font-size:13px;color:var(--muted);font-weight:600;line-height:1.5;margin-top:9px;min-height:1.2em}
+  .search-status.err{color:#c0392b;font-weight:700}
+  .search-credit{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .search-credit a{color:var(--muted)}
+  @media (max-width:560px){
+    .place-search{margin:0 14px 12px}
+    .map-head{padding:18px 16px 11px}
+    .mode-toggle{padding:0 14px 14px}
+    .map-tools{padding:14px 16px 18px}
+    .search-field input{font-size:16px}
+  }
+
+  /* ringkasan rute seperti Google Maps */
+  .route-summary{display:flex;gap:14px;align-items:center;background:linear-gradient(150deg,var(--blue-dark),#0a4d99);
+    color:#fff;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+  .route-summary .rs-time{font-family:var(--display);font-weight:800;font-size:clamp(25px,6vw,32px);line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .route-summary .rs-time small{display:block;font-family:inherit;font-size:12px;font-weight:700;color:#bcd8f5;margin-top:3px;letter-spacing:.02em}
+  .route-summary .rs-main{flex:1;min-width:0;border-left:1.5px solid rgba(255,255,255,.3);padding-left:14px}
+  .route-summary .rs-dist{font-weight:800;font-size:16.5px;font-variant-numeric:tabular-nums}
+  .route-summary .rs-via{color:#c9def2;font-size:13.5px;line-height:1.5;margin-top:2px}
+  .route-summary .rs-fare{flex:none;text-align:right}
+  .route-summary .rs-fare small{display:block;color:#bcd8f5;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .route-summary .rs-fare b{font-family:var(--display);font-size:clamp(20px,5vw,25px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .route-summary.is-fallback{background:var(--surface2);color:var(--ink);border:1.5px dashed var(--line);box-shadow:none}
+  .route-summary.is-fallback .rs-time small,.route-summary.is-fallback .rs-via,.route-summary.is-fallback .rs-fare small{color:var(--muted)}
+  .route-summary.is-fallback .rs-main{border-left-color:var(--line)}
+  @media (max-width:480px){
+    .route-summary{flex-wrap:wrap;gap:10px 14px}
+    .route-summary .rs-fare{text-align:left}
+  }
+
+  /* search tarif */
+  .tarif-search-card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);padding:20px;margin-bottom:18px}
+  .tarif-search-card h3{margin:0 0 5px;font-size:20px;font-weight:800}
+  .tarif-search-card>p{margin:0 0 15px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .tarif-search-card .place-search{margin:0}
+  .origin-chip{display:inline-flex;align-items:center;gap:8px;background:var(--sky-soft);color:var(--blue-deep);
+    font-weight:800;font-size:13.5px;padding:7px 13px;border-radius:999px;margin-bottom:12px}
+  .origin-chip i{width:10px;height:10px;border-radius:50%;border:3px solid var(--pin-a);background:#fff;box-sizing:border-box;flex:none}
+  .example-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .example-chips span{font-size:13px;font-weight:700;color:var(--muted);align-self:center}
+  .example-chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:9px 15px;
+    font-weight:800;font-size:14px;min-height:42px;transition:border-color .14s,background .14s}
+  .example-chip:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--surface))}
+  .tarif-result{display:none;margin-top:16px;border:2px solid color-mix(in srgb,var(--blue) 45%,var(--line));
+    background:color-mix(in srgb,var(--blue) 6%,var(--surface));border-radius:20px;padding:18px}
+  .tarif-result.show{display:block}
+  .tarif-result .tr-route{font-weight:800;font-size:17px;line-height:1.4}
+  .tarif-result .tr-addr{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
+  .tr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+  .tr-stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;text-align:center}
+  .tr-stat small{display:block;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+  .tr-stat b{font-family:var(--display);font-size:clamp(18px,4.6vw,23px);font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.15}
+  .tr-stat.fare-stat b{color:var(--ink)}
+  .tarif-result .tr-note{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 15px}
+  .tarif-result .tr-note b{color:var(--ink)}
+  .tarif-result .btn{width:100%}
+  @media (max-width:560px){
+    .tarif-search-card{padding:17px}
+    .tr-stats{gap:8px}
+    .tr-stat{padding:11px 8px}
+  }
+
   /* estimate ticket */
   .estimate{position:relative;background:linear-gradient(150deg,var(--blue-deep),#0d6fe0);color:#fff;border-radius:20px;padding:20px;margin-top:22px;overflow:hidden}
   .estimate::before{content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;border-radius:50%;background:rgba(85,180,255,.30)}
@@ -639,15 +748,43 @@
   <section id="pesan">
     <span class="kicker">Pesan Sekarang</span>
     <h2 class="sec">Tandai titikmu, <em>driver meluncur.</em></h2>
-    <p class="sec-lead">Pilih layanan, tandai titik jemput dan tujuan di peta (atau pakai GPS HP-mu), lihat perkiraan tarifnya, lalu kirim lewat WhatsApp. Titik peta ikut terkirim, jadi driver gampang menemukanmu — tidak perlu jelaskan jalan panjang lebar.</p>
+    <p class="sec-lead">Cari titik jemput dan tujuan seperti di Google Maps — ketik nama tempat, desa, atau jalannya, pilih dari saran yang muncul. Jarak rute, estimasi waktu tempuh, dan perkiraan tarifnya langsung tampil. Bisa juga ketuk peta atau pakai GPS HP-mu, lalu kirim order lewat WhatsApp.</p>
 
     <div class="order-grid">
       <div class="card map-card">
         <div class="map-head">
-          <h3>Peta Titik Jemput &amp; Tujuan</h3>
-          <p>Pilih dulu mau menandai titik yang mana, lalu <b>ketuk peta</b> di lokasi yang diinginkan. Garis putus-putus menunjukkan arah perjalanan dan perkiraan jaraknya.</p>
+          <h3>Cari Titik Jemput &amp; Tujuan</h3>
+          <p>Ketik nama <b>tempat, desa, jalan, atau landmark</b> di sekitar Cilimus, Kuningan, sampai Cirebon, lalu pilih dari saran yang muncul. Pin langsung terpasang di peta dan rute jalannya digambar seperti di Google Maps.</p>
         </div>
-        <div class="mode-toggle" role="group" aria-label="Pilih titik yang ditandai">
+        <div class="place-search">
+          <div class="search-card">
+            <span class="search-connector" aria-hidden="true"></span>
+            <div class="search-row has-swap">
+              <span class="dot-from" aria-hidden="true"></span>
+              <div class="search-field">
+                <label for="pickupSearch">Titik Jemput</label>
+                <input type="text" id="pickupSearch" placeholder="Cari jemput — contoh: Pasar Cilimus" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pickupSuggest" aria-autocomplete="list">
+              </div>
+              <button type="button" class="search-clear" id="pickupClear" aria-label="Hapus pencarian titik jemput">×</button>
+            </div>
+            <div class="search-row has-swap">
+              <span class="dot-to" aria-hidden="true"></span>
+              <div class="search-field">
+                <label for="destSearch">Titik Tujuan</label>
+                <input type="text" id="destSearch" placeholder="Cari tujuan — contoh: Sangkanhurip" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="destSuggest" aria-autocomplete="list">
+              </div>
+              <button type="button" class="search-clear" id="destClear" aria-label="Hapus pencarian titik tujuan">×</button>
+            </div>
+            <button type="button" class="swap-btn" id="swapBtn" aria-label="Tukar titik jemput dan tujuan" title="Tukar jemput ↔ tujuan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg>
+            </button>
+          </div>
+          <div class="suggest" id="pickupSuggest" role="listbox" aria-label="Saran titik jemput"></div>
+          <div class="suggest" id="destSuggest" role="listbox" aria-label="Saran titik tujuan"></div>
+          <div class="search-status" id="searchStatus" role="status"></div>
+          <div class="search-credit">Pencarian tempat &amp; rute jalan: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Pilih titik yang ditandai dengan ketuk peta">
           <button type="button" class="mode-btn" data-mode="pickup" aria-pressed="true"><span class="pin-dot"></span>Titik Jemput</button>
           <button type="button" class="mode-btn" data-mode="dest" aria-pressed="false"><span class="pin-dot"></span>Titik Tujuan</button>
         </div>
@@ -662,6 +799,14 @@
           <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a>
         </div>
         <div class="map-tools">
+          <div class="route-summary" id="routeSummary" aria-live="polite">
+            <div class="rs-time"><span id="rsTime">—</span><small>estimasi sampai</small></div>
+            <div class="rs-main">
+              <div class="rs-dist" id="rsDist">Menghitung rute…</div>
+              <div class="rs-via" id="rsVia">Sebentar ya, rute jalan tercepatnya lagi dicari.</div>
+            </div>
+            <div class="rs-fare"><small>Tarif CilGo</small><b id="rsFare">—</b></div>
+          </div>
           <div class="point-rows">
             <div class="point-row">
               <span class="pin-dot" style="background:var(--pin-a)"></span>
@@ -785,7 +930,8 @@
 
         <div class="estimate" aria-live="polite">
           <div class="row"><span>Rute</span><b id="estRoute">—</b></div>
-          <div class="row"><span>Perkiraan jarak jalan</span><b id="estDist">—</b></div>
+          <div class="row"><span>Jarak rute jalan</span><b id="estDist">—</b></div>
+          <div class="row"><span>Estimasi waktu tempuh</span><b id="estDuration">—</b></div>
           <div class="row"><span>Tarif dasar</span><b id="estBase">—</b></div>
           <div class="row" id="estSurchargeRow" style="display:none"><span>Tambahan malam / hujan deras</span><b>+Rp5.000</b></div>
           <div class="fare"><span>Perkiraan tarif</span><strong id="estFare">—</strong></div>
@@ -819,7 +965,41 @@
   <section id="tarif">
     <span class="kicker">Tarif Jelas di Depan</span>
     <h2 class="sec">Tidak ada tarif <em>“terserah driver”.</em></h2>
-    <p class="sec-lead">Tiga rute pertama adalah tarif patokan CilGo yang tetap. Daerah dekat Tamcil — <b>Bojong, Caracas, Sampora, Panawuan, Timbang, dan Sangkanhurip</b> — juga sudah ada di daftar, kebanyakan cuma tarif minimum Rp10.000. Rute lain, dan tujuan mana pun yang kamu tandai di peta, misalnya Jalaksana atau Cirebon, tarifnya dihitung otomatis dari jaraknya. Ketuk rute untuk langsung mengisi form pemesanan.</p>
+    <p class="sec-lead">Tiga rute pertama adalah tarif patokan CilGo yang tetap. Daerah dekat Tamcil — <b>Bojong, Caracas, Sampora, Panawuan, Timbang, dan Sangkanhurip</b> — juga sudah ada di daftar, kebanyakan cuma tarif minimum Rp10.000. Tujuan lain, misalnya Jalaksana atau Cirebon, tarifnya dihitung otomatis dari jarak rutenya. Cari tujuanmu di kolom pencarian, atau ketuk rute di daftar untuk langsung mengisi form pemesanan.</p>
+    <div class="tarif-search-card">
+      <h3>Cek Tarif ke Tujuanmu</h3>
+      <p>Ketik nama <b>tempat, desa, jalan, atau landmark</b> tujuanmu di sekitar Cilimus, Kuningan, sampai Cirebon. Jarak dari Tamcil, estimasi waktu tempuh, dan tarif CilGo-nya langsung tampil.</p>
+      <span class="origin-chip"><i></i>Dari: Tamcil (Taman Cilimus)</span>
+      <div class="place-search">
+        <div class="search-card">
+          <div class="search-row">
+            <span class="dot-to" aria-hidden="true"></span>
+            <div class="search-field">
+              <label for="tarifSearch">Tujuan</label>
+              <input type="text" id="tarifSearch" placeholder="Cari tujuan — contoh: Pasar Cilimus, Jalaksana…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tarifSuggest" aria-autocomplete="list">
+            </div>
+            <button type="button" class="search-clear" id="tarifClear" aria-label="Hapus pencarian tujuan tarif">×</button>
+          </div>
+        </div>
+        <div class="suggest" id="tarifSuggest" role="listbox" aria-label="Saran tujuan tarif"></div>
+        <div class="search-status" id="tarifSearchStatus" role="status"></div>
+        <div class="search-credit">Pencarian tempat &amp; rute jalan: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+      </div>
+      <div class="example-chips" id="tarifExamples">
+        <span>Contoh:</span>
+      </div>
+      <div class="tarif-result" id="tarifResult" aria-live="polite">
+        <div class="tr-route" id="trRoute">Tamcil → —</div>
+        <div class="tr-addr" id="trAddr"></div>
+        <div class="tr-stats">
+          <div class="tr-stat"><small>Jarak rute</small><b id="trDist">—</b></div>
+          <div class="tr-stat"><small>Estimasi waktu</small><b id="trTime">—</b></div>
+          <div class="tr-stat fare-stat"><small>Tarif CilGo</small><b id="trFare">—</b></div>
+        </div>
+        <p class="tr-note" id="trNote"></p>
+        <button type="button" class="btn btn-wa" id="trOrderBtn">Pesan Tujuan Ini →</button>
+      </div>
+    </div>
     <div class="tarif-grid" id="tarifGrid"></div>
     <div class="surcharge-banner formula-banner rv">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
@@ -835,7 +1015,7 @@
         <p>Tarif di atas adalah <b>tarif dasar promo awal</b> dan tetap berlaku. Khusus perjalanan <b>malam hari</b> atau saat <b>hujan deras</b>, ada tambahan tetap <b>Rp5.000</b> — misalnya Cilimus–Cinangsi/Kaliaren jadi Rp15.000, Cilimus–Indapatra jadi Rp20.000, dan Cilimus–Cirendang jadi Rp35.000. Tambahannya tetap segitu, tidak melonjak mengikuti jam atau cuaca seperti tarif surge. Di form pemesanan, centang “Malam / hujan deras” supaya totalnya langsung terhitung.</p>
       </div>
     </div>
-    <p class="tarif-note">Tujuanmu tidak ada di daftar? <b>Tandai saja titiknya di peta pada form pemesanan</b> — perkiraan tarif muncul otomatis, dan tarif pastinya selalu dikonfirmasi driver lewat WhatsApp <b>sebelum berangkat</b>. Jadi tidak ada kejutan harga di akhir perjalanan.</p>
+    <p class="tarif-note">Tujuanmu tidak ada di daftar? <b>Cari saja namanya di kolom pencarian tarif di atas, atau tandai titiknya di peta pada form pemesanan</b> — jarak, estimasi waktu, dan perkiraan tarif muncul otomatis, dan tarif pastinya selalu dikonfirmasi driver lewat WhatsApp <b>sebelum berangkat</b>. Jadi tidak ada kejutan harga di akhir perjalanan.</p>
   </section>
 
   <!-- perbandingan tarif -->
@@ -1001,6 +1181,7 @@
         <h3>Deden Syahdani</h3>
         <p><b>Owner/Pemilik: Deden Syahdani</b> — Cilimus, Kabupaten Kuningan, Jawa Barat. CilGo adalah usaha ojek panggilan milik Deden Syahdani, dengan base di Tamcil (Taman Cilimus). Nama <b>CilGo</b> serta logo dan tampilan birunya adalah identitas usaha Deden Syahdani.</p>
         <p class="copyright">Hak cipta © 2026 Deden Syahdani — CilGo. Seluruh hak dilindungi.</p>
+        <p style="margin-top:8px"><span style="display:inline-block;background:var(--sky-soft);color:var(--blue-deep);font-weight:800;font-size:13.5px;padding:6px 13px;border-radius:999px">Versi v1.3</span></p>
       </div>
     </div>
   </section>
@@ -1011,7 +1192,7 @@
     <h2 class="sec">Empat langkah, <em>langsung jalan.</em></h2>
     <p class="sec-lead">Semudah pesan ojol, tapi langsung ke driver-nya.</p>
     <div class="steps">
-      <div class="step rv"><div class="num">01</div><h3>Tandai titik di peta</h3><p>Pilih titik jemput dan tujuan dengan mengetuk peta, memakai GPS, atau memilih rute tarif yang tersedia.</p></div>
+      <div class="step rv"><div class="num">01</div><h3>Cari titik jemput &amp; tujuan</h3><p>Ketik nama tempatnya seperti di Google Maps, lalu pilih dari saran yang muncul. Jarak, estimasi waktu, dan tarifnya langsung tampil. Bisa juga ketuk peta atau pakai GPS.</p></div>
       <div class="step rv"><div class="num">02</div><h3>Kirim order via WhatsApp</h3><p>Isi nama dan patokan, pilih cara bayar, tekan tombol biru. Pesan order sudah terisi otomatis, tinggal kirim.</p></div>
       <div class="step rv"><div class="num">03</div><h3>Driver meluncur</h3><p>Driver mengonfirmasi tarif dan waktu tiba lewat WhatsApp, lalu berangkat ke titik jemputmu.</p></div>
       <div class="step rv"><div class="num">04</div><h3>Bayar semudahnya</h3><p>Tunai ke driver, transfer Bank Jago, e-wallet GoPay, e-wallet DANA, atau QRIS. Nomor tujuan dan gambar QRIS-nya tampil di form pemesanan.</p></div>
@@ -1034,7 +1215,7 @@
       </details>
       <details>
         <summary>Tujuan saya tidak ada di daftar tarif, bisa?</summary>
-        <p><b>Bisa, ke mana pun.</b> Tandai titik jemput dan tujuanmu di peta pada form pemesanan — misalnya ke Jalaksana, Kuningan kota, atau Cirebon — perkiraan tarifnya dihitung otomatis dari jarak peta: <b>Rp10.000 untuk 3 km pertama, lalu tambah Rp2.500 per km</b> berikutnya, dibulatkan ke atas ke ribuan terdekat. Khusus malam hari atau hujan deras ditambah tetap Rp5.000. Tarif pastinya dikonfirmasi driver lewat WhatsApp sebelum berangkat.</p>
+        <p><b>Bisa, ke mana pun.</b> Cari titik jemput dan tujuanmu di kolom pencarian pada form pemesanan atau menu Tarif — misalnya ke Jalaksana, Kuningan kota, atau Cirebon — jarak rute, estimasi waktu tempuh, dan perkiraan tarifnya dihitung otomatis dari jarak rute jalannya: <b>Rp10.000 untuk 3 km pertama, lalu tambah Rp2.500 per km</b> berikutnya, dibulatkan ke atas ke ribuan terdekat. Khusus malam hari atau hujan deras ditambah tetap Rp5.000. Tarif pastinya dikonfirmasi driver lewat WhatsApp sebelum berangkat.</p>
       </details>
       <details>
         <summary>Kalau malam hari atau hujan deras, tarifnya bagaimana?</summary>
@@ -1093,7 +1274,8 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       <div class="owner-line">Owner/Pemilik: Deden Syahdani<br>
       Cilimus, Kabupaten Kuningan, Jawa Barat<br>
       Hak cipta © 2026 Deden Syahdani — CilGo.<br>
-      <span style="font-weight:600;color:var(--muted)">Nama CilGo dan logo/tampilan biru adalah identitas usaha Deden Syahdani.</span></div>
+      <span style="font-weight:600;color:var(--muted)">Nama CilGo dan logo/tampilan biru adalah identitas usaha Deden Syahdani.</span><br>
+      <span style="display:inline-block;margin-top:7px;background:var(--sky-soft);color:var(--blue-deep);font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px">CilGo · Versi v1.3</span></div>
     </div>
   </footer>
   </div>
@@ -1131,6 +1313,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
   var PLACES = {
     tamcil:{label:"Tamcil (Taman Cilimus)", lat:-6.86709, lng:108.49783},
     kaliaren:{label:"Cinangsi / Kaliaren", lat:-6.86219, lng:108.48482},
+    indapatra:{label:"Indapatra", lat:-6.87258, lng:108.51175},
     bojong:{label:"Bojong", lat:-6.87767, lng:108.49593},
     caracas:{label:"Caracas", lat:-6.86062, lng:108.49999},
     sampora:{label:"Sampora", lat:-6.85122, lng:108.50599},
@@ -1149,7 +1332,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
      (Rp10.000 untuk 3 km pertama + Rp2.500/km berikutnya, dibulatkan ke atas). */
   var ROUTES = [
     {from:"Cilimus", to:"Cinangsi / Kaliaren", fare:10000, patokan:true,  place:"kaliaren"},
-    {from:"Cilimus", to:"Indapatra",          fare:15000, patokan:true,  place:null},
+    {from:"Cilimus", to:"Indapatra",          fare:15000, patokan:true,  place:"indapatra"},
     {from:"Cilimus", to:"Cirendang",          fare:30000, patokan:true,  place:"cirendang"},
     {from:"Cilimus", to:"Bojong",             fare:null, patokan:false, place:"bojong"},
     {from:"Cilimus", to:"Caracas",            fare:null, patokan:false, place:"caracas"},
@@ -1174,8 +1357,11 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     dest:{label:PLACES.kaliaren.label, lat:PLACES.kaliaren.lat, lng:PLACES.kaliaren.lng},
     presetFare:10000,
     presetRoute:"Cilimus – Cinangsi / Kaliaren",
-    surcharge:false
+    surcharge:false,
+    route:null,          /* {key,distanceKm,durationMin,coords,summary,source} */
+    routeStatus:"idle"   /* idle | loading | ok | fallback */
   };
+  var tarifState = {dest:null, route:null, status:"idle"};
   var SURCHARGE = 5000;
   /* Data pembayaran owner CilGo */
   var PAYMENTS = {
@@ -1219,21 +1405,141 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     return fareFromRoadKm(routeKm(r));
   }
   var fmtKm = function(km){ return "±"+km.toFixed(1).replace(".",",")+" km"; };
+  function routeKey(a,b){
+    return a.lat.toFixed(5)+","+a.lng.toFixed(5)+">"+b.lat.toFixed(5)+","+b.lng.toFixed(5);
+  }
+  /* Estimasi waktu ojek: durasi rute jalan disesuaikan kecepatan wajar
+     motor di jalan kampung/kota, supaya tidak terlalu optimistis. */
+  function realisticMinutes(km, osrmSeconds){
+    var bySpeed = km/32*60;
+    var byRoute = osrmSeconds ? (osrmSeconds/60)*1.35 : 0;
+    return Math.max(3, Math.round(Math.max(bySpeed, byRoute)));
+  }
+  function fmtDuration(min){
+    if(min==null || !isFinite(min)) return "—";
+    min=Math.round(min);
+    if(min<60) return "± "+min+" mnt";
+    var h=Math.floor(min/60), m=min%60;
+    return "± "+h+" j"+(m?" "+m+" mnt":"");
+  }
+  function fmtKmVal(km){ return km.toFixed(1).replace(".",",")+" km"; }
+  function currentRoute(){
+    if(state.dest.unknown || !state.route) return null;
+    return state.route.key===routeKey(state.pickup,state.dest) ? state.route : null;
+  }
   function estimate(){
     var extra = state.surcharge ? SURCHARGE : 0;
     if(state.dest.unknown){
       var base0 = state.presetFare!=null?state.presetFare:0;
-      return {straight:0, road:0, baseFare:base0, surcharge:extra, fare:base0+extra};
+      return {straight:0, road:0, durationMin:null, baseFare:base0, surcharge:extra, fare:base0+extra, routeSource:null};
     }
     var straight = haversineKm(state.pickup, state.dest);
-    var road = straight*1.3;
+    var rt = currentRoute();
+    var road = rt ? rt.distanceKm : straight*1.3;
+    var durationMin = rt ? rt.durationMin : realisticMinutes(road, 0);
     var baseFare = state.presetFare != null ? state.presetFare : fareFromRoadKm(road);
-    return {straight:straight, road:road, baseFare:baseFare, surcharge:extra, fare:baseFare+extra};
+    return {straight:straight, road:road, durationMin:durationMin, baseFare:baseFare,
+      surcharge:extra, fare:baseFare+extra, routeSource:rt?rt.source:null};
+  }
+  /* Tarif patokan tetap berlaku untuk rute patokan dari/ke Tamcil. */
+  function checkPatokan(){
+    var patokan=[
+      {place:PLACES.kaliaren,  fare:10000, route:"Cilimus – Cinangsi / Kaliaren", radius:1.4},
+      {place:PLACES.indapatra, fare:15000, route:"Cilimus – Indapatra",          radius:1.4},
+      {place:PLACES.cirendang, fare:30000, route:"Cilimus – Cirendang",          radius:1.8}
+    ];
+    state.presetFare=null; state.presetRoute=null;
+    if(state.dest.unknown) return;
+    for(var i=0;i<patokan.length;i++){
+      var p=patokan[i];
+      var forward = haversineKm(state.pickup,PLACES.tamcil)<=1.8 && haversineKm(state.dest,p.place)<=p.radius;
+      var reverse = haversineKm(state.dest,PLACES.tamcil)<=1.8 && haversineKm(state.pickup,p.place)<=p.radius;
+      if(forward||reverse){ state.presetFare=p.fare; state.presetRoute=p.route; return; }
+    }
+  }
+  function patokanFareFromTamcil(dest){
+    if(!dest) return null;
+    var savedPickup=state.pickup, savedDest=state.dest,
+        savedFare=state.presetFare, savedRoute=state.presetRoute;
+    state.pickup={label:PLACES.tamcil.label,lat:PLACES.tamcil.lat,lng:PLACES.tamcil.lng};
+    state.dest=dest; checkPatokan();
+    var fare=state.presetFare;
+    state.pickup=savedPickup; state.dest=savedDest;
+    state.presetFare=savedFare; state.presetRoute=savedRoute;
+    return fare;
+  }
+
+  /* ---------- layanan pencarian & rute (OpenStreetMap) ---------- */
+  function fetchJson(url, timeoutMs){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs||9000) : null;
+    return fetch(url, ctrl?{signal:ctrl.signal}:undefined).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      return res.json();
+    }, function(err){ if(timer) clearTimeout(timer); throw err; });
+  }
+  var routeCache={};
+  function fetchRouteData(a,b){
+    var key=routeKey(a,b);
+    if(routeCache[key]) return Promise.resolve(routeCache[key]);
+    var url="https://router.project-osrm.org/route/v1/driving/"
+      +a.lng+","+a.lat+";"+b.lng+","+b.lat
+      +"?overview=full&geometries=geojson&steps=false";
+    return fetchJson(url, 10000).then(function(data){
+      if(!data || data.code!=="Ok" || !data.routes || !data.routes.length) throw new Error("no route");
+      var r=data.routes[0];
+      var km=r.distance/1000;
+      var out={key:key, distanceKm:km, durationMin:realisticMinutes(km,r.duration),
+        coords:(r.geometry&&r.geometry.coordinates)||[[a.lng,a.lat],[b.lng,b.lat]],
+        summary:(r.legs&&r.legs[0]&&r.legs[0].summary)||"", source:"osrm"};
+      routeCache[key]=out;
+      return out;
+    }).catch(function(){
+      var km=roadKm(a,b);
+      return {key:key, distanceKm:km, durationMin:realisticMinutes(km,0),
+        coords:[[a.lng,a.lat],[b.lng,b.lat]], summary:"", source:"fallback"};
+    });
+  }
+  var routeTimer=null, routeSeq=0;
+  function refreshRoute(){
+    clearTimeout(routeTimer);
+    if(state.dest.unknown){
+      state.route=null; state.routeStatus="idle"; updateUI(); return;
+    }
+    var a={lat:state.pickup.lat,lng:state.pickup.lng};
+    var b={lat:state.dest.lat,lng:state.dest.lng};
+    var key=routeKey(a,b);
+    if(routeCache[key]){
+      state.route=routeCache[key]; state.routeStatus="ok"; updateUI(); return;
+    }
+    state.routeStatus="loading"; updateUI();
+    var seq=++routeSeq;
+    routeTimer=setTimeout(function(){
+      fetchRouteData(a,b).then(function(rt){
+        if(seq!==routeSeq) return;
+        if(routeKey(state.pickup,state.dest)!==key) return;
+        state.route=rt;
+        state.routeStatus = rt.source==="osrm" ? "ok" : "fallback";
+        updateUI(); scheduleRender();
+      });
+    }, 250);
   }
 
   /* ---------- map ---------- */
   function computeView(){
     var a=state.pickup, b=state.dest.unknown?state.pickup:state.dest;
+    var rt=currentRoute();
+    if(rt && rt.source==="osrm" && rt.coords.length>1){
+      var minLat=90,maxLat=-90,minLng=180,maxLng=-180;
+      rt.coords.forEach(function(c){
+        if(c[1]<minLat)minLat=c[1]; if(c[1]>maxLat)maxLat=c[1];
+        if(c[0]<minLng)minLng=c[0]; if(c[0]>maxLng)maxLng=c[0];
+      });
+      var span=haversineKm({lat:minLat,lng:minLng},{lat:maxLat,lng:maxLng})*1.18;
+      var zoomR = span<1.2?15 : span<2.5?14 : span<5?13 : span<9?12 : span<16?11 : 10;
+      return {center:{lat:(minLat+maxLat)/2,lng:(minLng+maxLng)/2}, zoom:zoomR};
+    }
     var center={lat:(a.lat+b.lat)/2, lng:(a.lng+b.lng)/2};
     var km=haversineKm(a,b);
     var zoom = km<1.2?15 : km<2.5?14 : km<5?13 : km<9?12 : km<16?11 : 10;
@@ -1249,8 +1555,22 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       {label:"Jemput: "+state.pickup.label, lat:state.pickup.lat, lng:state.pickup.lng}
     ];
     if(!state.dest.unknown) places.push({label:"Tujuan: "+state.dest.label, lat:state.dest.lat, lng:state.dest.lng});
+    var rt=currentRoute();
+    var routeCoords=(rt&&rt.source==="osrm"&&rt.coords.length>1)
+      ? rt.coords
+      : [[state.pickup.lng,state.pickup.lat],[state.dest.lng,state.dest.lat]];
     var routeData={type:"FeatureCollection",features:[{type:"Feature",geometry:{type:"LineString",
-      coordinates:[[state.pickup.lng,state.pickup.lat],[state.dest.lng,state.dest.lat]]},properties:{}}]};
+      coordinates:routeCoords},properties:{}}]};
+    var routeLayers=(rt&&rt.source==="osrm")
+      ? [{id:"rute-casing", type:"line", source:"rute",
+          layout:{"line-cap":"round","line-join":"round"},
+          paint:{"line-color":"#ffffff","line-width":8,"line-opacity":0.9}},
+         {id:"rute-line", type:"line", source:"rute",
+          layout:{"line-cap":"round","line-join":"round"},
+          paint:{"line-color":"#0b63ce","line-width":5,"line-opacity":0.95}}]
+      : [{id:"rute-line", type:"line", source:"rute",
+          layout:{"line-cap":"round","line-join":"round"},
+          paint:{"line-color":"#0b63ce","line-width":4.5,"line-dasharray":[1.6,1.4],"line-opacity":0.92}}];
     try{
       mapHandle = MapHelpers.mountMap(el, {
         places:places,
@@ -1259,11 +1579,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
         marker:function(place,index){
           return '<div class="pin '+(index===0?"pin-a":"pin-b")+'"><span>'+(index===0?"A":"B")+"</span></div>";
         },
-        overlays: state.dest.unknown ? [] : [{id:"rute", data:routeData, layers:[{
-          id:"rute-line", type:"line", source:"rute",
-          layout:{"line-cap":"round","line-join":"round"},
-          paint:{"line-color":"#0b63ce","line-width":4.5,"line-dasharray":[1.6,1.4],"line-opacity":0.92}
-        }]}]
+        overlays: state.dest.unknown ? [] : [{id:"rute", data:routeData, layers:routeLayers}]
       }, showFallback);
     }catch(e){ showFallback(); }
   }
@@ -1290,36 +1606,105 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     var latRad=view.center.lat*Math.PI/180;
     var mercY=Math.log(Math.tan(Math.PI/4+latRad/2)) - dy/world*2*Math.PI;
     var lat=(2*Math.atan(Math.exp(mercY))-Math.PI/2)*180/Math.PI;
-    setPoint(state.mode, {label:"Titik pilihan di peta", lat:lat, lng:lng}, true);
+    setPoint(state.mode, {label:"Titik pilihan di peta", lat:lat, lng:lng}, true, {reverse:true});
   });
 
-  function setPoint(which, point, manual){
+  function setPoint(which, point, manual, opts){
     state[which]=point;
-    if(manual){ state.presetFare=null; state.presetRoute=null; }
+    if(manual) checkPatokan();
+    syncSearchInputs();
     updateUI();
+    refreshRoute();
     scheduleRender();
+    if(opts && opts.reverse) reverseGeocode(which, point);
+  }
+  function syncSearchInputs(){
+    [["pickupSearch",state.pickup],["destSearch",state.dest]].forEach(function(pair){
+      var input=$(pair[0]); if(!input) return;
+      if(document.activeElement!==input) input.value=pair[1].label||"";
+      updateClearBtn(input);
+    });
+  }
+  function updateClearBtn(input){
+    var btn=input.id==="pickupSearch"?$("pickupClear")
+      :input.id==="destSearch"?$("destClear"):$("tarifClear");
+    if(btn) btn.classList.toggle("show", !!input.value);
+  }
+  /* Nama tempat terdekat untuk titik ketuk peta / GPS. */
+  var reverseTimer=null, reverseSeq=0;
+  function reverseGeocode(which, point){
+    clearTimeout(reverseTimer);
+    var seq=++reverseSeq;
+    var lat=point.lat, lng=point.lng;
+    reverseTimer=setTimeout(function(){
+      var url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=id&lat="+lat+"&lon="+lng;
+      fetchJson(url, 9000).then(function(data){
+        if(seq!==reverseSeq) return;
+        var cur=state[which];
+        if(!cur || Math.abs(cur.lat-lat)>1e-9 || Math.abs(cur.lng-lng)>1e-9) return;
+        if(!data || !data.display_name) return;
+        var parsed=parseNominatim(data);
+        if(!parsed) return;
+        cur.label=parsed.label;
+        cur.address=parsed.address;
+        syncSearchInputs();
+        updateUI();
+      }).catch(function(){ /* tetap pakai label titik pilihan / GPS */ });
+    }, 500);
   }
 
   function updateUI(){
     $("pickupLabel").textContent="Jemput: "+state.pickup.label;
     $("destLabel").textContent="Tujuan: "+state.dest.label;
-    $("pickupCoords").textContent=fmtCoord(state.pickup);
-    $("destCoords").textContent=state.dest.unknown?"Titik belum ditandai di peta — ketuk mode Titik Tujuan lalu ketuk peta":fmtCoord(state.dest);
+    $("pickupCoords").textContent=(state.pickup.address?state.pickup.address+" · ":"")+fmtCoord(state.pickup);
+    $("destCoords").textContent=state.dest.unknown
+      ? "Titik belum ditandai — cari namanya di kolom Tujuan atau ketuk peta"
+      : (state.dest.address?state.dest.address+" · ":"")+fmtCoord(state.dest);
     var est=estimate();
     $("estRoute").textContent=state.pickup.label+" → "+state.dest.label;
-    $("estDist").textContent=state.dest.unknown?"—":"± "+est.road.toFixed(1).replace(".",",")+" km";
+    $("estDist").textContent=state.dest.unknown?"—":"± "+fmtKmVal(est.road);
+    $("estDuration").textContent=state.dest.unknown?"—":fmtDuration(est.durationMin);
     $("estBase").textContent=fmtRp(est.baseFare);
     $("estSurchargeRow").style.display=state.surcharge?"flex":"none";
     $("estFare").textContent=fmtRp(est.fare);
     $("estNote").textContent = (state.presetFare!=null
-      ? "Tarif dasar rute patokan "+state.presetRoute+". "
-      : "Tarif otomatis dari jarak peta: Rp10.000 untuk 3 km pertama, lalu +Rp2.500 per km berikutnya, dibulatkan ke atas ke ribuan terdekat. ")
+      ? "Tarif dasar rute patokan "+state.presetRoute+" tetap berlaku. "
+      : "Tarif otomatis dari jarak rute: Rp10.000 untuk 3 km pertama, lalu +Rp2.500 per km berikutnya, dibulatkan ke atas ke ribuan terdekat. ")
       + (state.surcharge ? "Sudah termasuk tambahan tetap Rp5.000 untuk malam hari / hujan deras. " : "")
+      + (est.routeSource==="fallback"
+          ? "Rute jalan lagi tidak bisa dimuat, jadi jarak & waktu diperkirakan dari peta. "
+          : "Jarak & waktu dari rute jalan, bisa berubah karena macet atau cuaca. ")
       + "Tarif pasti dikonfirmasi driver lewat WhatsApp sebelum berangkat.";
+    /* ringkasan rute seperti Google Maps */
+    var summary=$("routeSummary"), rt=currentRoute();
+    summary.classList.toggle("is-fallback", state.routeStatus==="fallback");
+    if(state.dest.unknown){
+      $("rsTime").textContent="—";
+      $("rsDist").textContent="Tujuan belum dipilih";
+      $("rsVia").textContent="Cari nama tujuan di kolom pencarian, atau ketuk peta untuk menandai titik tujuan.";
+      $("rsFare").textContent=fmtRp(est.fare);
+    }else if(state.routeStatus==="loading" && !rt){
+      $("rsTime").textContent=fmtDuration(est.durationMin).replace("± ","");
+      $("rsDist").textContent="± "+fmtKmVal(est.road)+" · menghitung rute jalan…";
+      $("rsVia").textContent="Sebentar ya, rute jalan tercepatnya lagi dicari.";
+      $("rsFare").textContent=fmtRp(est.fare);
+    }else if(state.routeStatus==="fallback"){
+      $("rsTime").textContent=fmtDuration(est.durationMin).replace("± ","");
+      $("rsDist").textContent="± "+fmtKmVal(est.road)+" (perkiraan dari peta)";
+      $("rsVia").textContent="Maaf, rute jalan lagi tidak bisa dimuat. Jarak & tarif diperkirakan dari peta — kamu tetap bisa pesan, atau tandai titik manual dengan ketuk peta.";
+      $("rsFare").textContent=fmtRp(est.fare);
+    }else{
+      $("rsTime").textContent=fmtDuration(est.durationMin).replace("± ","");
+      $("rsDist").textContent="± "+fmtKmVal(est.road);
+      $("rsVia").textContent=(rt&&rt.summary)
+        ? "Rute jalan tercepat lewat "+rt.summary
+        : "Rute jalan tercepat · garis biru di peta";
+      $("rsFare").textContent=fmtRp(est.fare);
+    }
     if(mapOk){
       $("mapHint").textContent = state.mode==="pickup"
-        ? "Ketuk peta untuk menandai titik jemput"
-        : "Ketuk peta untuk menandai titik tujuan";
+        ? "Ketuk peta untuk menandai titik jemput, atau cari namanya di atas"
+        : "Ketuk peta untuk menandai titik tujuan, atau cari namanya di atas";
     }
   }
 
@@ -1447,13 +1832,340 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
         b.setAttribute("aria-pressed", b.getAttribute("data-mode")==="pickup"?"true":"false");
       });
       status.textContent="Lokasi GPS ketemu (akurasi ±"+Math.round(pos.coords.accuracy)+" m). Titik jemput sudah dipasang di lokasimu.";
-      setPoint("pickup", p, true);
+      setPoint("pickup", p, true, {reverse:true});
     }, function(err){
       status.className="gps-status err";
       status.textContent = err && err.code===1
         ? "Izin lokasi ditolak. Izinkan akses lokasi di browser, atau tandai titik jemput dengan mengetuk peta."
         : "Lokasi GPS belum ketemu. Coba lagi di tempat terbuka, atau tandai titik jemput dengan mengetuk peta.";
     }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+  });
+
+  /* ---------- pencarian tempat (autocomplete seperti Google Maps) ---------- */
+  function escHtml(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function normText(s){
+    return String(s||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+  }
+  /* Tempat lokal yang sudah dikenal CilGo — muncul seketika, tetap bisa
+     dipilih walau layanan pencarian sedang tidak bisa diakses. */
+  var LOCAL_PLACES=[
+    {label:"Tamcil (Taman Cilimus)", lat:PLACES.tamcil.lat, lng:PLACES.tamcil.lng, area:"Taman Alun-Alun Cilimus, Kuningan", aliases:"tamcil taman cilimus alun alun cilimus taman kota cilimus"},
+    {label:"Pasar Cilimus", lat:-6.86706, lng:108.49857, area:"Jalan Pasawahan, Cilimus, Kuningan", aliases:"pasar cilimus"},
+    {label:"SMPN 1 Cilimus", lat:-6.87274, lng:108.49492, area:"Jalan SMPN 1 Cilimus, Bojong, Kuningan", aliases:"smpn 1 cilimus smp negeri 1 cilimus smp 1 cilimus"},
+    {label:"Cinangsi / Kaliaren", lat:PLACES.kaliaren.lat, lng:PLACES.kaliaren.lng, area:"Cinangsi, Kaliaren, Cilimus, Kuningan", aliases:"cinangsi kaliaren"},
+    {label:"Indapatra", lat:PLACES.indapatra.lat, lng:PLACES.indapatra.lng, area:"Indapatra, Cilimus, Kuningan", aliases:"indapatra"},
+    {label:"Bojong", lat:PLACES.bojong.lat, lng:PLACES.bojong.lng, area:"Bojong, Cilimus, Kuningan", aliases:"bojong cilimus"},
+    {label:"Caracas", lat:PLACES.caracas.lat, lng:PLACES.caracas.lng, area:"Caracas, Cilimus, Kuningan", aliases:"caracas cilimus"},
+    {label:"Sampora", lat:PLACES.sampora.lat, lng:PLACES.sampora.lng, area:"Sampora, Cilimus, Kuningan", aliases:"sampora cilimus"},
+    {label:"Panawuan", lat:PLACES.panawuan.lat, lng:PLACES.panawuan.lng, area:"Panawuan, Cilimus, Kuningan", aliases:"panawuan cilimus"},
+    {label:"Timbang", lat:PLACES.timbang.lat, lng:PLACES.timbang.lng, area:"Timbang, Cigandamekar, Kuningan", aliases:"timbang"},
+    {label:"Sangkanhurip", lat:PLACES.sangkanhurip.lat, lng:PLACES.sangkanhurip.lng, area:"Sangkanhurip, Cigandamekar, Kuningan", aliases:"sangkanhurip"},
+    {label:"Linggajati", lat:PLACES.linggajati.lat, lng:PLACES.linggajati.lng, area:"Linggajati, Cilimus, Kuningan", aliases:"linggajati"},
+    {label:"Jalaksana", lat:PLACES.jalaksana.lat, lng:PLACES.jalaksana.lng, area:"Jalaksana, Kuningan", aliases:"jalaksana"},
+    {label:"Kramatmulya", lat:PLACES.kramatmulya.lat, lng:PLACES.kramatmulya.lng, area:"Kramatmulya, Kuningan", aliases:"kramatmulya"},
+    {label:"Cirendang", lat:PLACES.cirendang.lat, lng:PLACES.cirendang.lng, area:"Cirendang, Kuningan", aliases:"cirendang kuningan"},
+    {label:"Taman Kota Kuningan", lat:PLACES.tamanKota.lat, lng:PLACES.tamanKota.lng, area:"Taman Kota, Kuningan kota", aliases:"taman kota kuningan kota alun alun kuningan"},
+    {label:"Cigugur", lat:PLACES.cigugur.lat, lng:PLACES.cigugur.lng, area:"Cigugur, Kuningan", aliases:"cigugur kuningan"},
+    {label:"Cirebon (kota)", lat:PLACES.cirebon.lat, lng:PLACES.cirebon.lng, area:"Kota Cirebon, Jawa Barat", aliases:"cirebon kota cirebon"}
+  ];
+  function localMatches(query){
+    var q=normText(query);
+    if(q.length<2) return [];
+    var scored=[];
+    LOCAL_PLACES.forEach(function(p){
+      var hay=normText(p.label+" "+(p.aliases||"")+" "+(p.area||""));
+      var idx=hay.indexOf(q);
+      if(idx<0){
+        var words=q.split(" ");
+        var all=words.every(function(w){ return hay.indexOf(w)>=0; });
+        if(!all) return;
+        idx=50;
+      }
+      scored.push({score:idx, place:{label:p.label, lat:p.lat, lng:p.lng, address:p.area, local:true}});
+    });
+    scored.sort(function(a,b){ return a.score-b.score; });
+    return scored.slice(0,5).map(function(x){ return x.place; });
+  }
+  function cleanAddress(displayName){
+    return String(displayName||"")
+      .replace(/,\s*Indonesia\s*$/i,"")
+      .replace(/,\s*\d{5}(?=,|$)/g,"")
+      .trim();
+  }
+  function parseNominatim(item){
+    if(!item) return null;
+    var lat=parseFloat(item.lat), lng=parseFloat(item.lon);
+    if(!isFinite(lat)||!isFinite(lng)) return null;
+    var address=cleanAddress(item.display_name);
+    var title=(item.name||"").trim() || address.split(",")[0].trim();
+    if(!title) return null;
+    var addr=item.address||{};
+    var locality=addr.village||addr.town||addr.city||addr.municipality||addr.suburb||addr.county||"";
+    var label=title;
+    if(locality && normText(title).indexOf(normText(locality))<0) label=title+", "+locality;
+    return {label:label, title:title, lat:lat, lng:lng, address:address};
+  }
+  function searchRemote(query){
+    var base="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=7&addressdetails=1"
+      +"&countrycodes=id&accept-language=id&q="+encodeURIComponent(query);
+    /* Utamakan hasil di sekitar Cilimus–Kuningan–Cirebon. */
+    var bounded=base+"&viewbox=108.35,-6.55,108.68,-7.08&bounded=1";
+    return fetchJson(bounded, 9000).then(function(data){
+      var list=(data||[]).map(parseNominatim).filter(Boolean);
+      if(list.length) return list;
+      return fetchJson(base, 9000).then(function(data2){
+        return (data2||[]).map(parseNominatim).filter(Boolean);
+      });
+    });
+  }
+  var PIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+  function attachPlaceSearch(opts){
+    var input=$(opts.inputId), list=$(opts.listId), status=$(opts.statusId);
+    var clearBtn=opts.clearId?$(opts.clearId):null;
+    var items=[], activeIndex=-1, timer=null, seq=0, open=false;
+    function setStatus(msg, isErr){
+      if(!status) return;
+      status.textContent=msg||"";
+      status.className="search-status"+(isErr?" err":"");
+    }
+    function close(){
+      open=false; activeIndex=-1;
+      list.classList.remove("open"); list.innerHTML="";
+      input.setAttribute("aria-expanded","false");
+    }
+    function distText(p){
+      var km=haversineKm(PLACES.tamcil,p);
+      return "±"+fmtKmVal(km)+" dari Tamcil";
+    }
+    function render(listItems, footerMsg){
+      items=listItems; activeIndex=-1;
+      if(!items.length && !footerMsg){ close(); return; }
+      var html=items.map(function(p,i){
+        var sub=(p.address||"");
+        var dist=distText(p);
+        return '<button type="button" class="suggest-item" role="option" aria-selected="false" data-idx="'+i+'">'
+          +'<span class="s-ic">'+PIN_SVG+'</span>'
+          +'<span class="s-main"><span class="s-name">'+escHtml(p.label)+'</span>'
+          +'<span class="s-sub">'+escHtml(sub?sub+" · "+dist:dist)+'</span></span></button>';
+      }).join("");
+      if(footerMsg) html+='<div class="suggest-msg">'+footerMsg+'</div>';
+      list.innerHTML=html;
+      list.classList.add("open"); open=true;
+      input.setAttribute("aria-expanded","true");
+      list.querySelectorAll(".suggest-item").forEach(function(btn){
+        btn.addEventListener("mousedown", function(ev){ ev.preventDefault(); });
+        btn.addEventListener("click", function(){
+          choose(items[Number(btn.getAttribute("data-idx"))]);
+        });
+      });
+    }
+    function renderLoading(local){
+      if(local.length){ render(local, "Mencari tempat lain di sekitar Cilimus…"); return; }
+      items=[]; activeIndex=-1;
+      list.innerHTML='<div class="suggest-loading"><span class="spinner"></span>Mencari tempat…</div>';
+      list.classList.add("open"); open=true;
+      input.setAttribute("aria-expanded","true");
+    }
+    function choose(place){
+      if(!place) return;
+      input.value=place.label;
+      updateClearBtn(input);
+      close(); setStatus("");
+      opts.onSelect({label:place.label, lat:place.lat, lng:place.lng, address:place.address||""});
+    }
+    function doSearch(){
+      var q=input.value.trim();
+      var mySeq=++seq;
+      if(q.length<3){
+        var localShort=q.length>=2?localMatches(q):[];
+        if(localShort.length) render(localShort, "Ketik minimal 3 huruf untuk mencari tempat lain.");
+        else close();
+        setStatus("");
+        return;
+      }
+      var local=localMatches(q);
+      renderLoading(local);
+      searchRemote(q).then(function(remote){
+        if(mySeq!==seq || input.value.trim()!==q) return;
+        var merged=local.slice();
+        remote.forEach(function(p){
+          var dup=merged.some(function(m){
+            return haversineKm(m,p)<0.35 && normText(m.label).indexOf(normText(p.title||p.label).split(" ")[0])>=0;
+          });
+          if(!dup) merged.push(p);
+        });
+        merged=merged.slice(0,7);
+        if(merged.length){
+          render(merged, "");
+          setStatus("Ketuk salah satu tempat di atas untuk memasang titiknya.");
+        }else{
+          render([], "<b>Tempat tidak ketemu.</b> Coba nama desa, jalan, atau landmark lain — atau "+opts.manualHint+".");
+          setStatus("");
+        }
+      }).catch(function(){
+        if(mySeq!==seq) return;
+        if(local.length){
+          render(local, "Pencarian online lagi tidak bisa diakses, tapi tempat di atas tetap bisa dipilih.");
+          setStatus("");
+        }else{
+          render([], "<b>Maaf, pencarian tempat lagi tidak bisa diakses.</b> Coba lagi sebentar, atau "+opts.manualHint+".");
+          setStatus("Pencarian lagi gangguan — kamu tetap bisa lanjut manual.", true);
+        }
+      });
+    }
+    input.addEventListener("input", function(){
+      updateClearBtn(input);
+      clearTimeout(timer);
+      timer=setTimeout(doSearch, 420);
+    });
+    input.addEventListener("focus", function(){
+      input.select();
+      /* Di HP, naikkan kolom search ke atas supaya saran tidak tertutup
+         keyboard / menu bawah, seperti Google Maps. */
+      if(window.innerWidth<860){
+        var wrap=input.closest(".place-search");
+        if(wrap) setTimeout(function(){
+          wrap.scrollIntoView({behavior:"smooth", block:"start"});
+        }, 60);
+      }
+      if(input.value.trim().length>=2 && !open) doSearch();
+    });
+    input.addEventListener("blur", function(){
+      setTimeout(function(){ if(document.activeElement!==input) close(); }, 180);
+    });
+    input.addEventListener("keydown", function(ev){
+      if(ev.key==="Escape"){ close(); return; }
+      if(!open || !items.length) return;
+      if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
+        ev.preventDefault();
+        activeIndex=ev.key==="ArrowDown"
+          ? Math.min(items.length-1, activeIndex+1)
+          : Math.max(0, activeIndex-1);
+        list.querySelectorAll(".suggest-item").forEach(function(btn,i){
+          btn.classList.toggle("active", i===activeIndex);
+          btn.setAttribute("aria-selected", i===activeIndex?"true":"false");
+        });
+      }else if(ev.key==="Enter" && activeIndex>=0){
+        ev.preventDefault();
+        choose(items[activeIndex]);
+      }
+    });
+    if(clearBtn){
+      clearBtn.addEventListener("click", function(){
+        input.value=""; updateClearBtn(input); close(); setStatus("");
+        input.focus();
+      });
+    }
+    document.addEventListener("click", function(ev){
+      if(open && !list.contains(ev.target) && ev.target!==input) close();
+    });
+    return {choose:choose, close:close};
+  }
+
+  /* search menu Pesan */
+  attachPlaceSearch({
+    inputId:"pickupSearch", listId:"pickupSuggest", statusId:"searchStatus", clearId:"pickupClear",
+    manualHint:"ketuk peta manual atau pakai tombol GPS",
+    onSelect:function(place){
+      state.mode="pickup";
+      document.querySelectorAll(".mode-btn").forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-mode")==="pickup"?"true":"false");
+      });
+      setPoint("pickup", place, true);
+      $("searchStatus").textContent="Titik jemput dipasang di "+place.label+". Sekarang cari atau periksa titik tujuannya.";
+    }
+  });
+  attachPlaceSearch({
+    inputId:"destSearch", listId:"destSuggest", statusId:"searchStatus", clearId:"destClear",
+    manualHint:"ketuk peta manual untuk menandai titik tujuan",
+    onSelect:function(place){
+      state.mode="dest";
+      document.querySelectorAll(".mode-btn").forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-mode")==="dest"?"true":"false");
+      });
+      $("tujuanDetail").value="";
+      setPoint("dest", place, true);
+      $("searchStatus").textContent="Tujuan dipasang di "+place.label+". Jarak, estimasi waktu, dan tarifnya tampil di bawah peta.";
+    }
+  });
+  $("swapBtn").addEventListener("click", function(){
+    if(state.dest.unknown) return;
+    var tmp=state.pickup; state.pickup=state.dest; state.dest=tmp;
+    checkPatokan();
+    syncSearchInputs();
+    updateUI(); refreshRoute(); scheduleRender();
+    $("searchStatus").textContent="Titik jemput dan tujuan ditukar. Rutenya dihitung ulang.";
+  });
+
+  /* search menu Tarif: dari Tamcil ke tujuan mana pun */
+  function renderTarifResult(){
+    var box=$("tarifResult");
+    if(!tarifState.dest){ box.classList.remove("show"); return; }
+    box.classList.add("show");
+    var dest=tarifState.dest, rt=tarifState.route;
+    $("trRoute").textContent="Tamcil → "+dest.label;
+    $("trAddr").textContent=dest.address||"";
+    var patokan=patokanFareFromTamcil(dest);
+    if(tarifState.status==="loading" || !rt){
+      $("trDist").textContent="…";
+      $("trTime").textContent="…";
+      $("trFare").textContent=patokan!=null?fmtRp(patokan):"…";
+      $("trNote").innerHTML="Sebentar ya, rute jalannya lagi dihitung…";
+      return;
+    }
+    var fare=patokan!=null?patokan:fareFromRoadKm(rt.distanceKm);
+    $("trDist").textContent="± "+fmtKmVal(rt.distanceKm);
+    $("trTime").textContent=fmtDuration(rt.durationMin);
+    $("trFare").textContent=fmtRp(fare);
+    $("trNote").innerHTML=(patokan!=null
+      ? "Ini <b>tarif patokan CilGo</b> untuk rute ini, tetap segitu. "
+      : "Tarif dihitung otomatis: <b>Rp10.000 untuk 3 km pertama + Rp2.500/km</b> berikutnya, dibulatkan ke atas. ")
+      +"Malam hari / hujan deras tambah <b>Rp5.000</b>. "
+      +(rt.source==="fallback"
+        ? "Rute jalan lagi tidak bisa dimuat, jadi jarak & waktu diperkirakan dari peta. "
+        : "Jarak & waktu dari rute jalan, bisa berubah karena macet atau cuaca. ")
+      +"Tarif pasti dikonfirmasi driver lewat WhatsApp sebelum berangkat.";
+  }
+  function selectTarifDest(place){
+    tarifState.dest=place; tarifState.route=null; tarifState.status="loading";
+    renderTarifResult();
+    var key=routeKey(PLACES.tamcil, place);
+    fetchRouteData({lat:PLACES.tamcil.lat,lng:PLACES.tamcil.lng}, place).then(function(rt){
+      if(!tarifState.dest || routeKey(PLACES.tamcil,tarifState.dest)!==key) return;
+      tarifState.route=rt;
+      tarifState.status=rt.source==="osrm"?"ok":"fallback";
+      renderTarifResult();
+    });
+  }
+  attachPlaceSearch({
+    inputId:"tarifSearch", listId:"tarifSuggest", statusId:"tarifSearchStatus", clearId:"tarifClear",
+    manualHint:"pilih rute dari daftar tarif di bawah",
+    onSelect:selectTarifDest
+  });
+  ["Sangkanhurip","Jalaksana","Taman Kota Kuningan","Cirebon (kota)"].forEach(function(name){
+    var p=LOCAL_PLACES.filter(function(x){ return x.label===name; })[0];
+    if(!p) return;
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="example-chip"; btn.textContent=name.replace(" (kota)","");
+    btn.addEventListener("click", function(){
+      $("tarifSearch").value=p.label; updateClearBtn($("tarifSearch"));
+      selectTarifDest({label:p.label, lat:p.lat, lng:p.lng, address:p.area});
+    });
+    $("tarifExamples").appendChild(btn);
+  });
+  $("trOrderBtn").addEventListener("click", function(){
+    if(!tarifState.dest) return;
+    state.pickup={label:PLACES.tamcil.label, lat:PLACES.tamcil.lat, lng:PLACES.tamcil.lng};
+    state.dest={label:tarifState.dest.label, lat:tarifState.dest.lat, lng:tarifState.dest.lng, address:tarifState.dest.address||""};
+    checkPatokan();
+    syncSearchInputs();
+    updateUI(); refreshRoute(); scheduleRender();
+    showPage("pesan");
   });
 
   /* ---------- rute: pesan cepat + daftar tarif ---------- */
@@ -1466,14 +2178,13 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       state.dest={label:r.to, lat:PLACES.tamcil.lat, lng:PLACES.tamcil.lng, unknown:true};
       $("tujuanDetail").value=r.to;
     }
-    if(r.patokan){
+    checkPatokan();
+    if(r.patokan && state.presetFare==null){
       state.presetFare=r.fare;
       state.presetRoute=r.from+" – "+r.to;
-    }else{
-      state.presetFare=null;
-      state.presetRoute=null;
     }
-    updateUI(); scheduleRender();
+    syncSearchInputs();
+    updateUI(); refreshRoute(); scheduleRender();
     showPage("pesan");
   }
 
@@ -1581,18 +2292,24 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       "Nama: "+(nama||"-"),
       "Waktu jemput: "+waktuText,
       "",
-      "Titik jemput: "+state.pickup.label+(jemputDetail?" ("+jemputDetail+")":""),
+      "Titik jemput: "+state.pickup.label+(jemputDetail?" ("+jemputDetail+")":"")];
+    if(state.pickup.address) lines.push("Alamat jemput: "+state.pickup.address);
+    lines.push(
       "Koordinat jemput: "+fmtCoord(state.pickup),
       "Peta jemput: "+mapsLink(state.pickup),
       "",
-      "Tujuan: "+state.dest.label+(tujuanDetail?" ("+tujuanDetail+")":"")];
+      "Tujuan: "+state.dest.label+(tujuanDetail?" ("+tujuanDetail+")":""));
+    if(state.dest.address) lines.push("Alamat tujuan: "+state.dest.address);
     if(!state.dest.unknown){
       lines.push("Koordinat tujuan: "+fmtCoord(state.dest));
       lines.push("Peta tujuan: "+mapsLink(state.dest));
       lines.push("Rute di Google Maps: "+directionsLink());
     }
     lines.push("");
-    if(!state.dest.unknown) lines.push("Perkiraan jarak jalan: ± "+est.road.toFixed(1).replace(".",",")+" km");
+    if(!state.dest.unknown){
+      lines.push("Jarak rute: ± "+fmtKmVal(est.road));
+      lines.push("Estimasi waktu tempuh: "+fmtDuration(est.durationMin));
+    }
     if(state.presetFare!=null){
       lines.push("Tarif dasar (rute patokan "+state.presetRoute+"): "+fmtRp(est.baseFare));
     }else{
@@ -1701,7 +2418,9 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
   }
 
+  syncSearchInputs();
   updateUI();
+  refreshRoute();
   initPageFromHash();
 })();
 </script>

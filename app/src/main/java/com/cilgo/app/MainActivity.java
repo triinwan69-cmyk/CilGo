@@ -2,6 +2,9 @@ package com.cilgo.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.provider.Settings;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -80,7 +83,97 @@ public class MainActivity extends Activity {
                     new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1002);
         }
         UpdateChecker.schedulePeriodicCheck(this);
-        UpdateChecker.checkAsync(this);
+        // Cek update + notifikasi status bar juga dijalankan di onResume,
+        // jadi membuka CilGo dari recent apps tetap memicu pemeriksaan.
+    }
+
+    private long lastForegroundCheckMs = 0L;
+    private int updateDialogShownForCode = -1;
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        long now = System.currentTimeMillis();
+        if (now - lastForegroundCheckMs < 60_000L) {
+            return;
+        }
+        lastForegroundCheckMs = now;
+        checkUpdateFromForeground();
+    }
+
+    private void checkUpdateFromForeground() {
+        UpdateChecker.checkFromForeground(this, new UpdateChecker.Callback() {
+            @Override
+            public void onUpdateAvailable(final String version, final int versionCode,
+                                          final String downloadUrl,
+                                          boolean notificationShown) {
+                // Notifikasi status bar sudah tampil: cukup, jangan ganggu.
+                // Bila izin notifikasi mati, beri tanda yang terlihat di
+                // aplikasi plus jalan ke Pengaturan / download langsung.
+                if (notificationShown || isFinishing()) {
+                    return;
+                }
+                if (updateDialogShownForCode == versionCode) {
+                    return;
+                }
+                updateDialogShownForCode = versionCode;
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Update CilGo v" + version + " tersedia")
+                        .setMessage("Ada update CilGo terbaru. Izinkan notifikasi "
+                                + "CilGo supaya pemberitahuan update muncul di "
+                                + "status bar HP, atau download update-nya "
+                                + "sekarang.")
+                        .setPositiveButton("Download Update",
+                                new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        try {
+                                            startActivity(new Intent(
+                                                    Intent.ACTION_VIEW,
+                                                    Uri.parse(downloadUrl)));
+                                        } catch (Exception ignored) {
+                                        }
+                                    }
+                                })
+                        .setNeutralButton("Izinkan Notifikasi",
+                                new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        openNotificationSettings();
+                                    }
+                                })
+                        .setNegativeButton("Nanti Saja", null)
+                        .show();
+            }
+        });
+    }
+
+    private void openNotificationSettings() {
+        try {
+            Intent intent;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            } else {
+                intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                intent.setData(Uri.parse("package:" + getPackageName()));
+            }
+            startActivity(intent);
+        } catch (Exception ignored) {
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions,
+                                           int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 1002) {
+            // Izin baru saja dijawab: cek ulang segera. Bila diizinkan,
+            // notifikasi update langsung dipasang ke status bar; bila
+            // ditolak, dialog update di atas yang memberi tanda terlihat.
+            lastForegroundCheckMs = 0L;
+            checkUpdateFromForeground();
+        }
     }
 
     private boolean handleUrl(Uri uri) {
@@ -102,7 +195,8 @@ public class MainActivity extends Activity {
                 || host.equals("maps.google.com")
                 || host.equals("www.google.com") && uri.getPath() != null && uri.getPath().startsWith("/maps")
                 || host.equals("maps.app.goo.gl")
-                || host.equals("goo.gl");
+                || host.equals("goo.gl")
+                || host.equals("github.com") && uri.getPath() != null && uri.getPath().contains("/releases/");
 
         if (!external) {
             return false;

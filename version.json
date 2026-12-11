@@ -1,6 +1,6 @@
 {
-  "version": "1.8",
-  "versionCode": 9,
-  "notes": "CilGo v1.8: label slide hero tidak tertutup ikon slide, gambar Antar Dokumen perempuan berjilbab lengan panjang.",
+  "version": "1.9",
+  "versionCode": 10,
+  "notes": "CilGo v1.9: notifikasi update di status bar diperbaiki supaya benar-benar muncul.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

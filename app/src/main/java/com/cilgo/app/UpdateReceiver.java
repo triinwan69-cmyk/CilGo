@@ -8,6 +8,10 @@ import android.content.Intent;
  * Menerima alarm pemeriksaan update berkala dan peristiwa boot selesai,
  * supaya notifikasi update CilGo tetap muncul di status bar HP walaupun
  * aplikasi sedang tidak dibuka.
+ *
+ * goAsync() wajib: tanpa itu sistem boleh membunuh proses begitu onReceive
+ * selesai, sehingga thread fetch version.json mati sebelum notifikasi
+ * sempat dipasang (salah satu penyebab notifikasi tidak muncul di v1.7).
  */
 public class UpdateReceiver extends BroadcastReceiver {
 
@@ -22,6 +26,12 @@ public class UpdateReceiver extends BroadcastReceiver {
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
             UpdateChecker.schedulePeriodicCheck(context);
         }
-        UpdateChecker.checkAsync(context);
+        final PendingResult pendingResult = goAsync();
+        UpdateChecker.checkAsync(context, false, null, new Runnable() {
+            @Override
+            public void run() {
+                pendingResult.finish();
+            }
+        });
     }
 }

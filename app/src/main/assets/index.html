@@ -1638,6 +1638,18 @@
   .keunggulan-list .keunggulan-card p{font-size:13.5px}
   @media (max-width:560px){.keunggulan-list{grid-template-columns:1fr}}
   #page-lainnya footer{padding:26px 0 10px}
+
+/* v4.4: bahasa + pilih titik di peta */
+.lang-box{margin-top:18px;padding:16px;border:1px solid var(--line,rgba(10,60,120,.14));border-radius:20px;background:rgba(255,255,255,.72)}
+.lang-box h3{margin:0 0 4px;font-size:17px}
+.lang-box p{margin:0 0 12px;color:var(--muted,#5b6b7d);font-size:13.5px;line-height:1.5}
+.lang-row{display:flex;gap:8px;flex-wrap:wrap}
+.lang-btn{flex:1 1 30%;min-width:96px;padding:12px 10px;border-radius:999px;border:1.5px solid rgba(10,90,200,.35);background:#fff;color:#0a4d9e;font-weight:800;font-size:14.5px;cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:linear-gradient(135deg,#0a6cff,#063b8f);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(6,80,190,.28)}
+.pick-point{margin:14px 0 10px;padding:13px 15px;border:1.5px dashed rgba(10,90,200,.45);border-radius:16px;background:rgba(230,243,255,.75)}
+.pick-point b{display:block;font-size:15.5px;margin-bottom:3px}
+.pick-point span{display:block;font-size:13px;line-height:1.55;color:var(--muted,#43566b)}
+.mode-toggle .mode-btn{line-height:1.25}
 </style>
 </head>
 <body>
@@ -1949,9 +1961,14 @@
           <div class="search-status" id="searchStatus" role="status"></div>
           <div class="search-credit">Pencarian tempat &amp; rute jalan: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
         </div>
+
+        <div class="pick-point">
+          <b>Pilih Titik di Peta</b>
+          <span>Alamat pelosok tidak muncul saat dicari? Pilih titik jemput atau tujuan di bawah, lalu ketuk peta untuk menandai titiknya. Geser pin bila perlu, lalu isi patokan RT/RW, dusun/blok, desa, nomor rumah, atau patokan terdekat.</span>
+        </div>
         <div class="mode-toggle" role="group" aria-label="Pilih titik yang ditandai dengan ketuk peta">
-          <button type="button" class="mode-btn" data-mode="pickup" aria-pressed="true"><span class="pin-dot"></span>Titik Jemput</button>
-          <button type="button" class="mode-btn" data-mode="dest" aria-pressed="false"><span class="pin-dot"></span>Titik Tujuan</button>
+          <button type="button" class="mode-btn" data-mode="pickup" aria-pressed="true"><span class="pin-dot"></span>Pilih Titik Jemput di Peta</button>
+          <button type="button" class="mode-btn" data-mode="dest" aria-pressed="false"><span class="pin-dot"></span>Pilih Titik Tujuan di Peta</button>
         </div>
         <div id="mapWrap">
           <div id="map" aria-label="Peta interaktif Cilimus dan sekitarnya"></div>
@@ -2083,12 +2100,12 @@
           </div>
         </div>
         <div class="field">
-          <label class="f-label" for="jemputDetail">Detail titik jemput <small>(patokan / nama tempat)</small></label>
-          <input type="text" id="jemputDetail" placeholder="Patokan titik jemput Anda">
+          <label class="f-label" for="jemputDetail">Patokan titik jemput <small>(RT/RW, dusun/blok, desa, nomor rumah, patokan terdekat)</small></label>
+          <input type="text" id="jemputDetail" placeholder="Contoh: RT 03/RW 05, Dusun/Blok A, Desa Cilimus, No. 12, dekat masjid/warung">
         </div>
         <div class="field">
-          <label class="f-label" for="tujuanDetail">Detail tujuan <small>(patokan / nama tempat)</small></label>
-          <input type="text" id="tujuanDetail" placeholder="Patokan alamat tujuan Anda">
+          <label class="f-label" for="tujuanDetail">Patokan tujuan <small>(RT/RW, dusun/blok, desa, nomor rumah, patokan terdekat)</small></label>
+          <input type="text" id="tujuanDetail" placeholder="Contoh: RT 01/RW 02, Dusun/Blok B, Desa Jalaksana, No. 7, dekat sekolah">
         </div>
         <div class="two">
           <div class="field">
@@ -2409,6 +2426,16 @@
         Keunggulan
       </button>
     </div>
+
+    <div class="lang-box" id="bahasaBox">
+      <h3>Bahasa</h3>
+      <p>Pilih bahasa aplikasi</p>
+      <div class="lang-row" role="group" aria-label="Pilih bahasa aplikasi">
+        <button type="button" class="lang-btn" data-lang="id" data-no-i18n aria-pressed="true">Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="en" data-no-i18n aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="su" data-no-i18n aria-pressed="false">Basa Sunda</button>
+      </div>
+    </div>
     <div class="lainnya-summary">
       <h3>Keunggulan singkat</h3>
       <ul class="lainnya-points">
@@ -2417,7 +2444,7 @@
         <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Driver lokal Tamcil</b> — hafal jalan Cilimus &amp; sekitarnya.</span></li>
       </ul>
       <div class="lainnya-meta">
-        <span class="version-chip">Versi v4.3 · versionCode 34</span>
+        <span class="version-chip">Versi v4.4 · versionCode 35</span>
         <span>Owner: Deden Syahdani (ID OWNR-1) · Tamcil, Cilimus, Kuningan</span>
       </div>
     </div>
@@ -2617,7 +2644,7 @@ grant insert, update on public.driver_locations to authenticated;</pre>
         <div class="uh-main">
           <h3>Update Aplikasi GoCil</h3>
           <p>Periksa versi terbaru, lalu download dan install update-nya langsung dari sini.</p>
-          <span class="version-chip">Versi v4.3 · versionCode 34</span>
+          <span class="version-chip">Versi v4.4 · versionCode 35</span>
         </div>
       </div>
       <div class="update-status" id="updateStatus" aria-live="polite">
@@ -2817,7 +2844,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       Mangkal di Tamcil (Taman Cilimus), Jalan Raya Cilimus.</div>
       <div class="owner-line">Owner/Pemilik: Deden Syahdani (ID OWNR-1) · Cilimus, Kabupaten Kuningan, Jawa Barat<br>
       Hak cipta © 2026 Deden Syahdani — GoCil.<br>
-      <span class="version-chip" style="margin-top:7px">GoCil · Versi v4.3 · versionCode 34</span></div>
+      <span class="version-chip" style="margin-top:7px">GoCil · Versi v4.4 · versionCode 35</span></div>
     </div>
   </footer>
   </div>
@@ -6234,13 +6261,15 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     lines.push(
       (waktu==="Jadwalkan" ? "Waktu jemput (RESERVASI): " : "Waktu jemput: ")+waktuText,
       "",
-      "Titik jemput: "+state.pickup.label+(jemputDetail?" ("+jemputDetail+")":""));
+      "Titik jemput: "+state.pickup.label);
+    if(jemputDetail) lines.push("Patokan jemput (RT/RW, dusun/blok, desa, nomor rumah, patokan terdekat): "+jemputDetail);
     if(state.pickup.address) lines.push("Alamat jemput: "+state.pickup.address);
     lines.push(
       "Koordinat jemput: "+fmtCoord(state.pickup),
       "Peta jemput: "+mapsLink(state.pickup),
       "",
-      "Tujuan: "+state.dest.label+(tujuanDetail?" ("+tujuanDetail+")":""));
+      "Tujuan: "+state.dest.label);
+    if(tujuanDetail) lines.push("Patokan tujuan (RT/RW, dusun/blok, desa, nomor rumah, patokan terdekat): "+tujuanDetail);
     if(state.dest.address) lines.push("Alamat tujuan: "+state.dest.address);
     if(!state.dest.unknown){
       lines.push("Koordinat tujuan: "+fmtCoord(state.dest));
@@ -6292,8 +6321,8 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
 
 
   /* ---------- update aplikasi (cek versi terbaru di GitHub) ---------- */
-  var APP_VERSION = "v4.3";
-  var APP_VERSION_CODE = 34;
+  var APP_VERSION = "v4.4";
+  var APP_VERSION_CODE = 35;
   var VERSION_JSON_URL = "https://raw.githubusercontent.com/triinwan69-cmyk/CilGo/main/version.json";
   var DEFAULT_APK_URL = "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk";
   var updateChecking = false;
@@ -6684,6 +6713,95 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
   requestAnimationFrame(driverMapLoop);
   initPageFromHash();
   checkForUpdate();
+})();
+</script>
+
+<script>
+/* GoCil v4.4: bahasa Indonesia / English / Basa Sunda (tersimpan di HP) */
+(function(){
+  var DICT={en:{"Beranda": "Home", "Pesan": "Book", "Tarif": "Fares", "Lainnya": "More", "Menu Lainnya": "More Menu", "Ketuk salah satu menu — detailnya dibuka di bawah, satu per satu.": "Tap a menu — its details open below, one at a time.", "Akun": "Account", "Riwayat": "History", "Pembayaran": "Payment", "Bantuan": "Help", "Update": "Update", "Panduan": "Guide", "Mode Driver": "Driver Mode", "Keunggulan": "Advantages", "Kembali ke menu": "Back to menu", "Bahasa": "Language", "Pilih bahasa aplikasi": "Choose the app language", "Update tersedia": "Update available", "Mangkal di Tamcil · Taman Cilimus, Kuningan": "Based at Tamcil · Taman Cilimus, Kuningan", "Lihat lokasi ›": "View location ›", "Ojeknya Cilimus,": "Cilimus's motorcycle taxi,", "siap berangkat.": "ready to go.", "Antar-jemput, antar barang, antar dokumen, sampai titip belanja — lewat": "Rides, parcel delivery, document delivery, and shopping errands — through", "aplikasi GoCil yang ringan, tanpa top-up saldo.": "the lightweight GoCil app, with no balance top-up.", "Tarif jelas di depan, mulai": "Clear fares upfront, from", "Pesan Ojek Sekarang": "Book a Ride Now", "Aplikasi ringan": "Lightweight app", "Tanpa saldo / top-up": "No balance / top-up", "Bayar tunai, transfer, e-wallet, QRIS": "Pay cash, transfer, e-wallet, QRIS", "Pesan →": "Book →", "Tarif mulai": "Fares from", "mulai Rp10rb": "from Rp10k", "Mau ke mana hari ini?": "Where to today?", "Ketuk rute populer — form pemesanan langsung terisi.": "Tap a popular route — the booking form fills in automatically.", "Daerah dekat Tamcil": "Near Tamcil", "Kebanyakan cuma tarif minimum Rp10.000.": "Mostly just the Rp10,000 minimum fare.", "Menu GoCil": "GoCil Menu", "Pesan Ojek": "Book a Ride", "Cek Tarif": "Check Fares", "Bagikan GoCil": "Share GoCil", "Layanan GoCil": "GoCil Services", "Satu panggilan,": "One call,", "semua beres.": "all sorted.", "Bukan cuma antar orang — barang, dokumen, dan belanjaan juga bisa. Ketuk layanannya, form pemesanan langsung terisi.": "Not just rides — parcels, documents, and shopping too. Tap a service and the booking form fills in.", "Antar-Jemput": "Ride", "Antar Barang": "Parcel Delivery", "Antar Dokumen": "Document Delivery", "Titip Belanja / Jastip": "Shopping Errand", "Dijemput di titikmu, diantar sampai tujuan — kerja, sekolah, pasar, stasiun, atau ke rumah keluarga.": "Picked up at your point, taken to your destination — work, school, market, station, or family home.", "Pesan antar-jemput →": "Book a ride →", "Paket, makanan, atau barang ketinggalan — sampai ke tangan penerima tanpa kamu ikut jalan.": "Parcels, food, or forgotten items — delivered without you travelling.", "Pesan antar barang →": "Book parcel delivery →", "Tulis daftar belanjaanmu di catatan order — GoCil yang belikan.": "Write your shopping list in the order notes — GoCil buys it for you.", "Pesan titip belanja / jastip →": "Book a shopping errand →", "Amplop, berkas, dan dokumen penting — diantar langsung ke tangan penerima, aman dan cepat.": "Envelopes, files, and important documents — delivered directly, safely and fast.", "Pesan antar dokumen →": "Book document delivery →", "Update GoCil tersedia": "GoCil update available", "Sekali klik langsung terdownload dari browser, lalu install menimpa versi lama — tidak perlu hapus aplikasi yang sekarang.": "One click downloads it in your browser, then install over the old version — no need to delete the current app.", "Nanti saja": "Later", "Pesan Sekarang": "Book Now", "Tandai titikmu,": "Mark your point,", "driver meluncur.": "the driver sets off.", "Ketik nama tempat seperti di Google Maps, pilih dari saran yang muncul — jarak, waktu tempuh, dan tarif langsung tampil. Bisa juga ketuk peta atau pakai GPS, lalu kirim order lewat WhatsApp.": "Type a place name like in Google Maps and pick a suggestion — distance, travel time, and fare appear instantly. You can also tap the map or use GPS, then send the order via WhatsApp.", "Cari Titik Jemput & Tujuan": "Find Pickup & Destination", "Ketik nama": "Type a", "tempat, desa, jalan, atau landmark": "place, village, street, or landmark", "— pin langsung terpasang dan rutenya digambar di peta.": "— the pin is placed and the route drawn on the map.", "Titik Jemput": "Pickup Point", "Titik Tujuan": "Destination Point", "Pilih Titik di Peta": "Choose a Point on the Map", "Pilih Titik Jemput di Peta": "Choose Pickup Point on Map", "Pilih Titik Tujuan di Peta": "Choose Destination Point on Map", "Alamat pelosok tidak muncul saat dicari? Pilih titik jemput atau tujuan di bawah, lalu ketuk peta untuk menandai titiknya. Geser pin bila perlu, lalu isi patokan RT/RW, dusun/blok, desa, nomor rumah, atau patokan terdekat.": "Remote address not showing in search? Choose pickup or destination below, then tap the map to mark the point. Drag the pin if needed, then add RT/RW, hamlet/block, village, house number, or a nearby landmark.", "Ketuk peta untuk menandai titik jemput": "Tap the map to mark the pickup point", "Ketuk peta untuk menandai titik jemput, atau cari namanya di atas": "Tap the map to mark the pickup point, or search its name above", "Ketuk peta untuk menandai titik tujuan, atau cari namanya di atas": "Tap the map to mark the destination point, or search its name above", "estimasi waktu tempuh": "estimated travel time", "Menghitung rute…": "Calculating route…", "Sebentar ya, rute jalannya lagi dicari.": "One moment, finding the road route.", "Tarif GoCil": "GoCil Fare", "Driver di Tamcil": "Driver at Tamcil", "Lokasi live belum aktif — driver mangkal di Tamcil (Taman Cilimus). Pin motor di peta ditandai di Tamcil, bukan posisi bergerak.": "Live location is not active yet — the driver is based at Tamcil (Taman Cilimus). The motorcycle pin is marked at Tamcil, not a moving position.", "perkiraan driver sampai jemput": "estimated driver arrival at pickup", "Motor matic biru ·": "Blue automatic motorcycle ·", "Base Tamcil": "Tamcil Base", "· Hafal jalan kampung & gang sekitar Cilimus.": "· Knows village roads & alleys around Cilimus.", "DRIVER RESMI": "OFFICIAL DRIVER", "Pakai Lokasi Saya (GPS)": "Use My Location (GPS)", "Geser titik:": "Move point:", "Layanan": "Service", "Nama Anda": "Your Name", "Nomor WhatsApp Anda": "Your WhatsApp Number", "Login dulu supaya nama & nomor WhatsApp terisi otomatis dan pesanan tercatat di riwayat.": "Log in so your name & WhatsApp number fill in automatically and orders are recorded in history.", "Daftar / Login →": "Register / Log in →", "Pesan untuk orang lain?": "Booking for someone else?", "Ya, pesankan untuk orang lain": "Yes, book for someone else", "Untuk anak, orang tua, atau teman. Driver menghubungi penerima saat tiba di titik jemput.": "For a child, parent, or friend. The driver contacts the recipient on arrival at pickup.", "Nama penerima / yang dijemput": "Recipient / passenger name", "Nomor WhatsApp penerima": "Recipient WhatsApp number", "Alamat favorit": "Favourite addresses", "(tersimpan di HP ini)": "(saved on this phone)", "★ Simpan Titik Jemput": "★ Save Pickup Point", "★ Simpan Tujuan": "★ Save Destination", "Belum ada favorit. Tandai titik di peta, beri nama, simpan — lain kali tinggal ketuk.": "No favourites yet. Mark a point on the map, name it, save it — next time just tap.", "Patokan titik jemput": "Pickup landmark", "Patokan tujuan": "Destination landmark", "(RT/RW, dusun/blok, desa, nomor rumah, patokan terdekat)": "(RT/RW, hamlet/block, village, house number, nearby landmark)", "Waktu jemput / Reservasi": "Pickup time / Reservation", "Sekarang": "Now", "Jadwalkan nanti": "Schedule for later", "Tanggal & jam": "Date & time", "Kondisi perjalanan": "Trip conditions", "Malam / hujan deras": "Night / heavy rain", "Berangkat malam hari atau hujan deras — tambahan tetap Rp5.000, langsung terhitung.": "Travelling at night or in heavy rain — a fixed Rp5,000 extra, counted instantly.", "Cara pembayaran": "Payment method", "Tunai": "Cash", "Transfer Bank Jago": "Bank Jago Transfer", "Salin Nomor": "Copy Number", "Catatan": "Notes", "(boleh kosong)": "(optional)", "Kode promo": "Promo code", "Pakai Kode": "Apply Code", "Masukkan kode lalu ketuk Pakai Kode — potongannya langsung mengurangi tarif di bawah.": "Enter a code and tap Apply Code — the discount reduces the fare below instantly.", ", tarif minimal Rp10.000. Khusus pelanggan baru, sekali pakai per akun/nomor.": ", minimum fare Rp10,000. New customers only, once per account/number.", ", total tarif minimal Rp20.000. Berlaku sampai 31 Desember 2026, sekali pakai per akun. Satu kode per pesanan.": ", minimum total fare Rp20,000. Valid until 31 December 2026, once per account. One code per order.", "Rute": "Route", "Jarak rute jalan": "Road route distance", "Estimasi waktu tempuh": "Estimated travel time", "Tarif dasar": "Base fare", "Tambahan malam / hujan deras": "Night / heavy rain extra", "Potongan promo": "Promo discount", "Perkiraan tarif": "Estimated fare", "Tarif pasti dikonfirmasi driver lewat WhatsApp sebelum berangkat.": "The exact fare is confirmed by the driver via WhatsApp before departure.", "Batalkan Pesanan": "Cancel Order", "Kirim Order via WhatsApp": "Send Order via WhatsApp", "Telepon Driver": "Call Driver", "Chat Dulu": "Chat First", "Bagikan Perjalanan via WhatsApp": "Share Trip via WhatsApp", "🛡 Bantuan & Keamanan": "🛡 Help & Safety", "Keadaan darurat saat perjalanan? Hubungi driver, bagikan perjalanan ke keluarga, atau telepon 112.": "Emergency during the trip? Contact the driver, share the trip with family, or call 112.", "Darurat 112": "Emergency 112", "Chat Bantuan": "Help Chat", "Tarif Jelas di Depan": "Clear Fares Upfront", "Cek Tarif dari Mana Saja": "Check Fares from Anywhere", "Dari / Titik Jemput": "From / Pickup Point", "Tujuan": "Destination", "Jarak rute": "Route distance", "Estimasi waktu": "Estimated time", "Pesan Rute Ini →": "Book This Route →", "Malam hari / hujan deras": "Night / heavy rain", "Bandingkan Dulu": "Compare First", "Pesan dengan Tarif Patokan": "Book with Benchmark Fare", "Tarif jelas di awal": "Clear fare upfront", "Tidak ada tarif surge": "No surge pricing", "Tanpa biaya aplikasi": "No app fee", "Keunggulan singkat": "Advantages in brief", "Tarif jelas mulai Rp10.000": "Clear fares from Rp10,000", "— tampil sebelum berangkat, tanpa surge.": "— shown before departure, no surge.", "Tanpa top-up saldo": "No balance top-up", "— bayar tunai, transfer, e-wallet, atau QRIS setelah sampai.": "— pay cash, transfer, e-wallet, or QRIS after arrival.", "Driver lokal Tamcil": "Local Tamcil driver", "— hafal jalan Cilimus & sekitarnya.": "— knows Cilimus roads & surroundings.", "Akun GoCil": "GoCil Account", "Akun Anda,": "Your account,", "pesanan Anda tercatat.": "your orders recorded.", "Daftar": "Register", "Login": "Log in", "Nama lengkap": "Full name", "Email": "Email", "Nomor HP / WhatsApp": "Mobile / WhatsApp number", "Password": "Password", "Daftar Akun GoCil": "Create GoCil Account", "Lupa sandi?": "Forgot password?", "Lihat Riwayat Pemesanan": "View Order History", "Keluar": "Log out", "Buat password baru": "Create a new password", "Password baru": "New password", "Simpan Password Baru": "Save New Password", "Lihat Panduan Awal": "View Getting-Started Guide", "Mulai Berbagi Lokasi": "Start Sharing Location", "Berhenti Berbagi Lokasi": "Stop Sharing Location", "Salin SQL": "Copy SQL", "Riwayat Pemesanan": "Order History", "Hari Ini": "Today", "Minggu Ini": "This Week", "Bulan Ini": "This Month", "Total Pendapatan Tercatat": "Total Recorded Income", "Belum ada pesanan tercatat.": "No recorded orders yet.", "Muat Ulang Riwayat": "Reload History", "Update Aplikasi": "App Update", "Cek Update": "Check for Updates", "Memeriksa update…": "Checking for updates…", "Salin Nomor Rekening": "Copy Account Number", "Salin Nomor GoPay": "Copy GoPay Number", "Salin Nomor DANA": "Copy DANA Number", "Keunggulan GoCil": "GoCil Advantages", "Lokal Cilimus": "Local to Cilimus", "Tarif Jelas Mulai Rp10.000": "Clear Fares from Rp10,000", "Tanpa Top-Up Saldo": "No Balance Top-Up", "Reservasi & Fitur Lengkap": "Reservations & Full Features", "Cara Pesan": "How to Book", "Cari titik jemput & tujuan": "Find pickup & destination", "Kirim order via WhatsApp": "Send the order via WhatsApp", "Driver meluncur": "Driver sets off", "Bayar semudahnya": "Pay however you like", "Hubungi via WhatsApp": "Contact via WhatsApp", "Cari jemput — contoh: Pasar Cilimus": "Search pickup — e.g. Pasar Cilimus", "Cari tujuan — contoh: Sangkanhurip": "Search destination — e.g. Sangkanhurip", "Nomor WhatsApp aktif Anda": "Your active WhatsApp number", "Nama orang yang dijemput / menerima barang": "Name of passenger / parcel recipient", "Nomor WhatsApp penerima (boleh kosong)": "Recipient WhatsApp number (optional)", "Nama favorit — contoh: Rumah, Kantor, Rumah Ibu": "Favourite name — e.g. Home, Office, Mother's House", "Contoh: RT 03/RW 05, Dusun/Blok A, Desa Cilimus, No. 12, dekat masjid/warung": "E.g. RT 03/RW 05, Hamlet/Block A, Cilimus Village, No. 12, near the mosque/shop", "Contoh: RT 01/RW 02, Dusun/Blok B, Desa Jalaksana, No. 7, dekat sekolah": "E.g. RT 01/RW 02, Hamlet/Block B, Jalaksana Village, No. 7, near the school", "Tulis catatan untuk driver bila ada": "Write a note for the driver if any", "Cari titik jemput — contoh: Pasar Cilimus": "Search pickup point — e.g. Pasar Cilimus", "Cari tujuan — contoh: Jalaksana, Sangkanhurip…": "Search destination — e.g. Jalaksana, Sangkanhurip…", "Nama lengkap Anda": "Your full name", "Alamat email aktif Anda": "Your active email address", "Nomor HP / WhatsApp aktif Anda": "Your active mobile / WhatsApp number", "Buat password Anda": "Create your password", "Alamat email terdaftar Anda": "Your registered email address", "Password Anda": "Your password", "Buat password baru Anda": "Create your new password", "Selamat datang": "Welcome", "Aktifkan GPS": "Enable GPS", "Aktifkan Lokasi": "Enable Location", "Lanjut ke Daftar →": "Continue to Register →", "Sudah memiliki akun? Login": "Already have an account? Log in", "Verifikasi Email Anda": "Verify Your Email", "Saya Sudah Memverifikasi — Login →": "I Have Verified — Log in →", "Daftar Ulang / Ganti Email": "Re-register / Change Email", "Lewati Panduan": "Skip Guide", "Download & Install": "Download & Install"},su:{"Beranda": "Beranda", "Pesan": "Pesen", "Tarif": "Tarif", "Lainnya": "Nu Lainna", "Menu Lainnya": "Menu Nu Lainna", "Ketuk salah satu menu — detailnya dibuka di bawah, satu per satu.": "Toel salah sahiji menu — detilna dibuka di handap, hiji-hiji.", "Akun": "Akun", "Riwayat": "Riwayat", "Pembayaran": "Pamayaran", "Bantuan": "Pitulu", "Update": "Update", "Panduan": "Pituduh", "Mode Driver": "Mode Driver", "Keunggulan": "Kaunggulan", "Kembali ke menu": "Balik ka menu", "Bahasa": "Basa", "Pilih bahasa aplikasi": "Pilih basa aplikasi", "Update tersedia": "Update sayogi", "Mangkal di Tamcil · Taman Cilimus, Kuningan": "Mangkal di Tamcil · Taman Cilimus, Kuningan", "Lihat lokasi ›": "Tingali lokasi ›", "Ojeknya Cilimus,": "Ojekna Cilimus,", "siap berangkat.": "siap indit.", "Antar-jemput, antar barang, antar dokumen, sampai titip belanja — lewat": "Antar-jemput, antar barang, antar dokumen, nepi ka titip balanja — ngaliwatan", "aplikasi GoCil yang ringan, tanpa top-up saldo.": "aplikasi GoCil nu hampang, tanpa top-up saldo.", "Tarif jelas di depan, mulai": "Tarif jelas ti heula, mimiti", "Pesan Ojek Sekarang": "Pesen Ojek Ayeuna", "Aplikasi ringan": "Aplikasi hampang", "Tanpa saldo / top-up": "Tanpa saldo / top-up", "Bayar tunai, transfer, e-wallet, QRIS": "Mayar tunai, transfer, e-wallet, QRIS", "Pesan →": "Pesen →", "Tarif mulai": "Tarif mimiti", "mulai Rp10rb": "mimiti Rp10rb", "Mau ke mana hari ini?": "Badé ka mana dinten ieu?", "Ketuk rute populer — form pemesanan langsung terisi.": "Toel rute populér — formulir pesenan langsung kaeusian.", "Daerah dekat Tamcil": "Daérah deukeut Tamcil", "Kebanyakan cuma tarif minimum Rp10.000.": "Kaseueuranana ngan tarif minimum Rp10.000.", "Menu GoCil": "Menu GoCil", "Pesan Ojek": "Pesen Ojek", "Cek Tarif": "Cék Tarif", "Bagikan GoCil": "Bagikeun GoCil", "Layanan GoCil": "Layanan GoCil", "Satu panggilan,": "Sakali nelepon,", "semua beres.": "sadayana beres.", "Bukan cuma antar orang — barang, dokumen, dan belanjaan juga bisa. Ketuk layanannya, form pemesanan langsung terisi.": "Lain ngan antar jalmi — barang, dokumen, sareng balanjaan ogé tiasa. Toel layananna, formulir pesenan langsung kaeusian.", "Antar-Jemput": "Antar-Jemput", "Antar Barang": "Antar Barang", "Antar Dokumen": "Antar Dokumen", "Titip Belanja / Jastip": "Titip Balanja / Jastip", "Dijemput di titikmu, diantar sampai tujuan — kerja, sekolah, pasar, stasiun, atau ke rumah keluarga.": "Dijemput di titik anjeun, diantar nepi ka tujuan — damel, sakola, pasar, stasion, atanapi ka bumi kulawarga.", "Pesan antar-jemput →": "Pesen antar-jemput →", "Paket, makanan, atau barang ketinggalan — sampai ke tangan penerima tanpa kamu ikut jalan.": "Pakét, tuangeun, atanapi barang katinggaleun — nepi ka panarima tanpa anjeun milu indit.", "Pesan antar barang →": "Pesen antar barang →", "Tulis daftar belanjaanmu di catatan order — GoCil yang belikan.": "Tulis daptar balanjaan dina catetan order — GoCil nu meserkeun.", "Pesan titip belanja / jastip →": "Pesen titip balanja / jastip →", "Amplop, berkas, dan dokumen penting — diantar langsung ke tangan penerima, aman dan cepat.": "Amplop, berkas, sareng dokumen penting — diantar langsung ka panarima, aman sareng gancang.", "Pesan antar dokumen →": "Pesen antar dokumen →", "Update GoCil tersedia": "Update GoCil sayogi", "Sekali klik langsung terdownload dari browser, lalu install menimpa versi lama — tidak perlu hapus aplikasi yang sekarang.": "Sakali klik langsung kaunduh tina browser, tuluy pasang nimpa versi heubeul — teu kedah ngahapus aplikasi ayeuna.", "Nanti saja": "Engké waé", "Pesan Sekarang": "Pesen Ayeuna", "Tandai titikmu,": "Tandaan titik anjeun,", "driver meluncur.": "driver indit.", "Ketik nama tempat seperti di Google Maps, pilih dari saran yang muncul — jarak, waktu tempuh, dan tarif langsung tampil. Bisa juga ketuk peta atau pakai GPS, lalu kirim order lewat WhatsApp.": "Ketik nami tempat sapertos di Google Maps, pilih tina saran nu muncul — jarak, waktu tempuh, sareng tarif langsung katingali. Tiasa ogé noel peta atanapi nganggo GPS, tuluy kirim order ngaliwatan WhatsApp.", "Cari Titik Jemput & Tujuan": "Milari Titik Jemput & Tujuan", "Ketik nama": "Ketik nami", "tempat, desa, jalan, atau landmark": "tempat, désa, jalan, atanapi landmark", "— pin langsung terpasang dan rutenya digambar di peta.": "— pin langsung kapasang sareng rutena digambar dina peta.", "Titik Jemput": "Titik Jemput", "Titik Tujuan": "Titik Tujuan", "Pilih Titik di Peta": "Pilih Titik dina Peta", "Pilih Titik Jemput di Peta": "Pilih Titik Jemput dina Peta", "Pilih Titik Tujuan di Peta": "Pilih Titik Tujuan dina Peta", "Alamat pelosok tidak muncul saat dicari? Pilih titik jemput atau tujuan di bawah, lalu ketuk peta untuk menandai titiknya. Geser pin bila perlu, lalu isi patokan RT/RW, dusun/blok, desa, nomor rumah, atau patokan terdekat.": "Alamat pelosok teu muncul nalika ditéang? Pilih titik jemput atanapi tujuan di handap, tuluy toel peta pikeun nandaan titikna. Gésér pin upami perlu, tuluy eusian patokan RT/RW, dusun/blok, désa, nomer bumi, atanapi patokan pangdeukeutna.", "Ketuk peta untuk menandai titik jemput": "Toel peta pikeun nandaan titik jemput", "Ketuk peta untuk menandai titik jemput, atau cari namanya di atas": "Toel peta pikeun nandaan titik jemput, atanapi téang namina di luhur", "Ketuk peta untuk menandai titik tujuan, atau cari namanya di atas": "Toel peta pikeun nandaan titik tujuan, atanapi téang namina di luhur", "estimasi waktu tempuh": "perkiraan waktu tempuh", "Menghitung rute…": "Ngitung rute…", "Sebentar ya, rute jalannya lagi dicari.": "Sakedap, rute jalanna nuju ditéang.", "Tarif GoCil": "Tarif GoCil", "Driver di Tamcil": "Driver di Tamcil", "Lokasi live belum aktif — driver mangkal di Tamcil (Taman Cilimus). Pin motor di peta ditandai di Tamcil, bukan posisi bergerak.": "Lokasi live can aktif — driver mangkal di Tamcil (Taman Cilimus). Pin motor dina peta ditandaan di Tamcil, sanés posisi nu gerak.", "perkiraan driver sampai jemput": "perkiraan driver nepi ka jemput", "Motor matic biru ·": "Motor matic biru ·", "Base Tamcil": "Base Tamcil", "· Hafal jalan kampung & gang sekitar Cilimus.": "· Apal jalan kampung & gang sabudeureun Cilimus.", "DRIVER RESMI": "DRIVER RESMI", "Pakai Lokasi Saya (GPS)": "Anggo Lokasi Abdi (GPS)", "Geser titik:": "Gésér titik:", "Layanan": "Layanan", "Nama Anda": "Nami Anjeun", "Nomor WhatsApp Anda": "Nomer WhatsApp Anjeun", "Login dulu supaya nama & nomor WhatsApp terisi otomatis dan pesanan tercatat di riwayat.": "Login heula supados nami & nomer WhatsApp kaeusian otomatis sareng pesenan kacatet dina riwayat.", "Daftar / Login →": "Daftar / Login →", "Pesan untuk orang lain?": "Mesen pikeun jalmi sanés?", "Ya, pesankan untuk orang lain": "Muhun, pesenkeun pikeun jalmi sanés", "Untuk anak, orang tua, atau teman. Driver menghubungi penerima saat tiba di titik jemput.": "Pikeun murangkalih, sepuh, atanapi réréncangan. Driver ngahubungi panarima nalika nepi ka titik jemput.", "Nama penerima / yang dijemput": "Nami panarima / nu dijemput", "Nomor WhatsApp penerima": "Nomer WhatsApp panarima", "Alamat favorit": "Alamat favorit", "(tersimpan di HP ini)": "(disimpen dina HP ieu)", "★ Simpan Titik Jemput": "★ Simpen Titik Jemput", "★ Simpan Tujuan": "★ Simpen Tujuan", "Belum ada favorit. Tandai titik di peta, beri nama, simpan — lain kali tinggal ketuk.": "Can aya favorit. Tandaan titik dina peta, pasihan nami, simpen — sanés waktos kantun noel.", "Patokan titik jemput": "Patokan titik jemput", "Patokan tujuan": "Patokan tujuan", "(RT/RW, dusun/blok, desa, nomor rumah, patokan terdekat)": "(RT/RW, dusun/blok, désa, nomer bumi, patokan pangdeukeutna)", "Waktu jemput / Reservasi": "Waktu jemput / Reservasi", "Sekarang": "Ayeuna", "Jadwalkan nanti": "Jadwalkeun engké", "Tanggal & jam": "Tanggal & jam", "Kondisi perjalanan": "Kaayaan perjalanan", "Malam / hujan deras": "Peuting / hujan ageung", "Berangkat malam hari atau hujan deras — tambahan tetap Rp5.000, langsung terhitung.": "Indit peuting atanapi hujan ageung — tambahan tetep Rp5.000, langsung kaitung.", "Cara pembayaran": "Cara pamayaran", "Tunai": "Tunai", "Transfer Bank Jago": "Transfer Bank Jago", "Salin Nomor": "Salin Nomer", "Catatan": "Catetan", "(boleh kosong)": "(tiasa kosong)", "Kode promo": "Kode promo", "Pakai Kode": "Anggo Kode", "Masukkan kode lalu ketuk Pakai Kode — potongannya langsung mengurangi tarif di bawah.": "Lebetkeun kode tuluy toel Anggo Kode — potonganna langsung ngurangan tarif di handap.", ", tarif minimal Rp10.000. Khusus pelanggan baru, sekali pakai per akun/nomor.": ", tarif minimum Rp10.000. Husus palanggan anyar, sakali anggo per akun/nomer.", ", total tarif minimal Rp20.000. Berlaku sampai 31 Desember 2026, sekali pakai per akun. Satu kode per pesanan.": ", total tarif minimum Rp20.000. Berlaku nepi ka 31 Désémber 2026, sakali anggo per akun. Hiji kode per pesenan.", "Rute": "Rute", "Jarak rute jalan": "Jarak rute jalan", "Estimasi waktu tempuh": "Perkiraan waktu tempuh", "Tarif dasar": "Tarif dasar", "Tambahan malam / hujan deras": "Tambahan peuting / hujan ageung", "Potongan promo": "Potongan promo", "Perkiraan tarif": "Perkiraan tarif", "Tarif pasti dikonfirmasi driver lewat WhatsApp sebelum berangkat.": "Tarif pasti dikonfirmasi driver ngaliwatan WhatsApp sateuacan indit.", "Batalkan Pesanan": "Batalkeun Pesenan", "Kirim Order via WhatsApp": "Kirim Order ngaliwatan WhatsApp", "Telepon Driver": "Telepon Driver", "Chat Dulu": "Chat Heula", "Bagikan Perjalanan via WhatsApp": "Bagikeun Perjalanan ngaliwatan WhatsApp", "🛡 Bantuan & Keamanan": "🛡 Pitulu & Kaamanan", "Keadaan darurat saat perjalanan? Hubungi driver, bagikan perjalanan ke keluarga, atau telepon 112.": "Kaayaan darurat nalika perjalanan? Hubungi driver, bagikeun perjalanan ka kulawarga, atanapi telepon 112.", "Darurat 112": "Darurat 112", "Chat Bantuan": "Chat Pitulu", "Tarif Jelas di Depan": "Tarif Jelas ti Heula", "Cek Tarif dari Mana Saja": "Cék Tarif ti Mana waé", "Dari / Titik Jemput": "Ti / Titik Jemput", "Tujuan": "Tujuan", "Jarak rute": "Jarak rute", "Estimasi waktu": "Perkiraan waktu", "Pesan Rute Ini →": "Pesen Rute Ieu →", "Malam hari / hujan deras": "Peuting / hujan ageung", "Bandingkan Dulu": "Bandikeun Heula", "Pesan dengan Tarif Patokan": "Pesen kalayan Tarif Patokan", "Tarif jelas di awal": "Tarif jelas ti awal", "Tidak ada tarif surge": "Teu aya tarif surge", "Tanpa biaya aplikasi": "Tanpa biaya aplikasi", "Keunggulan singkat": "Kaunggulan singget", "Tarif jelas mulai Rp10.000": "Tarif jelas mimiti Rp10.000", "— tampil sebelum berangkat, tanpa surge.": "— katingali sateuacan indit, tanpa surge.", "Tanpa top-up saldo": "Tanpa top-up saldo", "— bayar tunai, transfer, e-wallet, atau QRIS setelah sampai.": "— mayar tunai, transfer, e-wallet, atanapi QRIS saatos nepi.", "Driver lokal Tamcil": "Driver lokal Tamcil", "— hafal jalan Cilimus & sekitarnya.": "— apal jalan Cilimus & sabudeureunna.", "Akun GoCil": "Akun GoCil", "Akun Anda,": "Akun Anjeun,", "pesanan Anda tercatat.": "pesenan Anjeun kacatet.", "Daftar": "Daftar", "Login": "Login", "Nama lengkap": "Nami lengkep", "Email": "Email", "Nomor HP / WhatsApp": "Nomer HP / WhatsApp", "Password": "Password", "Daftar Akun GoCil": "Daftar Akun GoCil", "Lupa sandi?": "Hilap sandi?", "Lihat Riwayat Pemesanan": "Tingali Riwayat Pesenan", "Keluar": "Kaluar", "Buat password baru": "Jieun password anyar", "Password baru": "Password anyar", "Simpan Password Baru": "Simpen Password Anyar", "Lihat Panduan Awal": "Tingali Pituduh Awal", "Mulai Berbagi Lokasi": "Mimitian Bagikeun Lokasi", "Berhenti Berbagi Lokasi": "Eureun Bagikeun Lokasi", "Salin SQL": "Salin SQL", "Riwayat Pemesanan": "Riwayat Pesenan", "Hari Ini": "Dinten Ieu", "Minggu Ini": "Minggu Ieu", "Bulan Ini": "Bulan Ieu", "Total Pendapatan Tercatat": "Total Panghasilan Kacatet", "Belum ada pesanan tercatat.": "Can aya pesanan kacatet.", "Muat Ulang Riwayat": "Muat Deui Riwayat", "Update Aplikasi": "Update Aplikasi", "Cek Update": "Cék Update", "Memeriksa update…": "Mariksa update…", "Salin Nomor Rekening": "Salin Nomer Rekening", "Salin Nomor GoPay": "Salin Nomer GoPay", "Salin Nomor DANA": "Salin Nomer DANA", "Keunggulan GoCil": "Kaunggulan GoCil", "Lokal Cilimus": "Lokal Cilimus", "Tarif Jelas Mulai Rp10.000": "Tarif Jelas Mimiti Rp10.000", "Tanpa Top-Up Saldo": "Tanpa Top-Up Saldo", "Reservasi & Fitur Lengkap": "Reservasi & Fitur Lengkep", "Cara Pesan": "Cara Mesen", "Cari titik jemput & tujuan": "Milari titik jemput & tujuan", "Kirim order via WhatsApp": "Kirim order ngaliwatan WhatsApp", "Driver meluncur": "Driver indit", "Bayar semudahnya": "Mayar sagampangna", "Hubungi via WhatsApp": "Hubungi ngaliwatan WhatsApp", "Cari jemput — contoh: Pasar Cilimus": "Téang jemput — contona: Pasar Cilimus", "Cari tujuan — contoh: Sangkanhurip": "Téang tujuan — contona: Sangkanhurip", "Nomor WhatsApp aktif Anda": "Nomer WhatsApp aktip Anjeun", "Nama orang yang dijemput / menerima barang": "Nami jalmi nu dijemput / nampi barang", "Nomor WhatsApp penerima (boleh kosong)": "Nomer WhatsApp panarima (tiasa kosong)", "Nama favorit — contoh: Rumah, Kantor, Rumah Ibu": "Nami favorit — contona: Bumi, Kantor, Bumi Ibu", "Contoh: RT 03/RW 05, Dusun/Blok A, Desa Cilimus, No. 12, dekat masjid/warung": "Contona: RT 03/RW 05, Dusun/Blok A, Désa Cilimus, No. 12, deukeut masjid/warung", "Contoh: RT 01/RW 02, Dusun/Blok B, Desa Jalaksana, No. 7, dekat sekolah": "Contona: RT 01/RW 02, Dusun/Blok B, Désa Jalaksana, No. 7, deukeut sakola", "Tulis catatan untuk driver bila ada": "Tulis catetan pikeun driver upami aya", "Cari titik jemput — contoh: Pasar Cilimus": "Téang titik jemput — contona: Pasar Cilimus", "Cari tujuan — contoh: Jalaksana, Sangkanhurip…": "Téang tujuan — contona: Jalaksana, Sangkanhurip…", "Nama lengkap Anda": "Nami lengkep Anjeun", "Alamat email aktif Anda": "Alamat email aktip Anjeun", "Nomor HP / WhatsApp aktif Anda": "Nomer HP / WhatsApp aktip Anjeun", "Buat password Anda": "Jieun password Anjeun", "Alamat email terdaftar Anda": "Alamat email kadaptar Anjeun", "Password Anda": "Password Anjeun", "Buat password baru Anda": "Jieun password anyar Anjeun", "Selamat datang": "Wilujeng sumping", "Aktifkan GPS": "Aktipkeun GPS", "Aktifkan Lokasi": "Aktipkeun Lokasi", "Lanjut ke Daftar →": "Lajeng ka Daftar →", "Sudah memiliki akun? Login": "Parantos gaduh akun? Login", "Verifikasi Email Anda": "Verifikasi Email Anjeun", "Saya Sudah Memverifikasi — Login →": "Abdi Parantos Verifikasi — Login →", "Daftar Ulang / Ganti Email": "Daftar Deui / Gentos Email", "Lewati Panduan": "Langkungan Pituduh", "Download & Install": "Unduh & Pasang"}};
+  var lang='id';
+  try{ lang=localStorage.getItem('gocil_lang')||'id'; }catch(e){}
+  if(['id','en','su'].indexOf(lang)<0) lang='id';
+  var nodeState=new WeakMap(), attrState=new WeakMap(), observer=null;
+  function skipNode(node){
+    var p=node.parentElement;
+    while(p){ if(p.hasAttribute && p.hasAttribute('data-no-i18n')) return true;
+      var t=p.tagName; if(t==='SCRIPT'||t==='STYLE') return true; p=p.parentElement; }
+    return false;
+  }
+  function trText(node,force){
+    if(skipNode(node)) return;
+    var raw=node.nodeValue; if(!raw||!raw.trim()) return;
+    var st=nodeState.get(node);
+    if(st && raw===st.applied && !force) return;
+    var src=(st && (force || raw===st.applied)) ? st.src : raw.trim();
+    var out=(lang==='id') ? src : ((DICT[lang]&&DICT[lang][src])||src);
+    var lead=(raw.match(/^\s*/)||[''])[0], trail=(raw.match(/\s*$/)||[''])[0];
+    var applied=lead+out+trail;
+    nodeState.set(node,{src:src,applied:applied});
+    if(raw!==applied) node.nodeValue=applied;
+  }
+  function trAttr(el,attr,force){
+    if(el.hasAttribute('data-no-i18n')) return;
+    var raw=el.getAttribute(attr); if(!raw||!raw.trim()) return;
+    var all=attrState.get(el)||{}; var st=all[attr];
+    if(st && raw===st.applied && !force) return;
+    var src=(st && (force || raw===st.applied)) ? st.src : raw.trim();
+    var out=(lang==='id') ? src : ((DICT[lang]&&DICT[lang][src])||src);
+    all[attr]={src:src,applied:out}; attrState.set(el,all);
+    if(raw!==out) el.setAttribute(attr,out);
+  }
+  function walk(root,force){
+    if(!root) return;
+    if(root.nodeType===3){ trText(root,force); return; }
+    if(root.nodeType!==1 && root!==document.body) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    var nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){ trText(n,force); });
+    var els=(root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label],[title]'):[]);
+    els.forEach(function(el){ ['placeholder','aria-label','title'].forEach(function(a){ if(el.hasAttribute(a)) trAttr(el,a,force); }); });
+    if(root.hasAttribute){ ['placeholder','aria-label','title'].forEach(function(a){ if(root.hasAttribute(a)) trAttr(root,a,force); }); }
+  }
+  function syncButtons(){
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang ? 'true':'false');
+    });
+    document.documentElement.lang=(lang==='su'?'su':lang);
+  }
+  function apply(next){
+    lang=next;
+    try{ localStorage.setItem('gocil_lang',lang); }catch(e){}
+    if(observer) observer.disconnect();
+    walk(document.body,true);
+    syncButtons();
+    startObserver();
+  }
+  function startObserver(){
+    if(!window.MutationObserver) return;
+    if(!observer){
+      observer=new MutationObserver(function(muts){
+        observer.disconnect();
+        muts.forEach(function(m){
+          if(m.type==='characterData') trText(m.target,false);
+          if(m.addedNodes) m.addedNodes.forEach(function(n){ walk(n,false); });
+        });
+        observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+      });
+    }
+    observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click',function(){ apply(b.getAttribute('data-lang')); });
+  });
+  /* Pilih Titik di Peta: tombol mode langsung mengantar ke peta */
+  document.querySelectorAll('.mode-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var mw=document.getElementById('mapWrap');
+      if(mw) setTimeout(function(){ mw.scrollIntoView({behavior:'smooth',block:'center'}); },60);
+    });
+  });
+  apply(lang);
 })();
 </script>
 </body>

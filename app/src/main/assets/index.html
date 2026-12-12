@@ -2444,7 +2444,7 @@
         <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Driver lokal Tamcil</b> — hafal jalan Cilimus &amp; sekitarnya.</span></li>
       </ul>
       <div class="lainnya-meta">
-        <span class="version-chip">Versi v4.4 · versionCode 35</span>
+        <span class="version-chip">Versi v4.5 · versionCode 36</span>
         <span>Owner: Deden Syahdani (ID OWNR-1) · Tamcil, Cilimus, Kuningan</span>
       </div>
     </div>
@@ -2644,7 +2644,7 @@ grant insert, update on public.driver_locations to authenticated;</pre>
         <div class="uh-main">
           <h3>Update Aplikasi GoCil</h3>
           <p>Periksa versi terbaru, lalu download dan install update-nya langsung dari sini.</p>
-          <span class="version-chip">Versi v4.4 · versionCode 35</span>
+          <span class="version-chip">Versi v4.5 · versionCode 36</span>
         </div>
       </div>
       <div class="update-status" id="updateStatus" aria-live="polite">
@@ -2844,7 +2844,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       Mangkal di Tamcil (Taman Cilimus), Jalan Raya Cilimus.</div>
       <div class="owner-line">Owner/Pemilik: Deden Syahdani (ID OWNR-1) · Cilimus, Kabupaten Kuningan, Jawa Barat<br>
       Hak cipta © 2026 Deden Syahdani — GoCil.<br>
-      <span class="version-chip" style="margin-top:7px">GoCil · Versi v4.4 · versionCode 35</span></div>
+      <span class="version-chip" style="margin-top:7px">GoCil · Versi v4.5 · versionCode 36</span></div>
     </div>
   </footer>
   </div>
@@ -4031,18 +4031,149 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     if(locality && normText(title).indexOf(normText(locality))<0) label=title+", "+locality;
     return {label:label, title:title, lat:lat, lng:lng, address:address};
   }
-  function searchRemote(query){
-    var base="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=7&addressdetails=1"
-      +"&countrycodes=id&accept-language=id&q="+encodeURIComponent(query);
-    /* Utamakan hasil di sekitar Cilimus–Kuningan–Cirebon. */
-    var bounded=base+"&viewbox=108.35,-6.55,108.68,-7.08&bounded=1";
-    return fetchJson(bounded, 9000).then(function(data){
-      var list=(data||[]).map(parseNominatim).filter(Boolean);
-      if(list.length) return list;
-      return fetchJson(base, 9000).then(function(data2){
-        return (data2||[]).map(parseNominatim).filter(Boolean);
+  /* v4.5: alamat detail warga (Blok Wage RT 20/05 Desa Sampora) sering
+     tidak ada di peta gratis. Pisahkan RT/RW/blok/dusun/nomor rumah
+     sebagai patokan, lalu cari nama desa/tempatnya saja ke Nominatim
+     gratis supaya tetap muncul titik desa terdekat. Pin bisa digeser
+     (ketuk peta / tombol geser) dan patokan ikut terkirim ke driver. */
+  function parseAddressQuery(query){
+    var raw=String(query||"").replace(/\s+/g," ").trim();
+    var patokanParts=[];
+    var work=" "+raw+" ";
+    function take(re, fmt){
+      work=work.replace(re, function(m){
+        var v=fmt.apply(null, arguments);
+        if(v && patokanParts.indexOf(v)<0) patokanParts.push(v);
+        return " ";
+      });
+    }
+    /* RT 20/05, Rt.20/05, RT 03 RW 05, RT/RW 03/05 */
+    take(/\brt\.?\s*\/?\s*rw\.?\s*(\d{1,3})\s*[\/\-]\s*(\d{1,3})\b/i,
+      function(m,a,b){ return "RT "+a+"/RW "+b; });
+    take(/\brt\.?\s*(\d{1,3})\s*[\/\-]\s*(?:rw\.?\s*)?(\d{1,3})\b/i,
+      function(m,a,b){ return "RT "+a+"/RW "+b; });
+    take(/\brt\.?\s*(\d{1,3})\b/i, function(m,a){ return "RT "+a; });
+    take(/\brw\.?\s*(\d{1,3})\b/i, function(m,a){ return "RW "+a; });
+    /* Blok Wage / Dusun Wage / Kampung Wage (nama 1-2 kata, berhenti
+       sebelum kata desa/kecamatan/rt/no/dekat) */
+    var blokName="";
+    work=work.replace(/\b(blok|dusun|kampung|lingkungan)\s+([A-Za-z][A-Za-z\-]*)(?:\s+([A-Za-z][A-Za-z\-]*))?/i,
+      function(m,kind,a,b){
+        var stop={desa:1,des:1,kelurahan:1,kecamatan:1,kec:1,rt:1,rw:1,no:1,nomor:1,dekat:1,jalan:1,jl:1};
+        blokName=a;
+        var label=(kind.charAt(0).toUpperCase()+kind.slice(1).toLowerCase())+" "+a;
+        if(b && !stop[b.toLowerCase()]){ blokName=a+" "+b; label+=" "+b; b=""; }
+        if(patokanParts.indexOf(label)<0) patokanParts.push(label);
+        /* Kata desa/kecamatan sesudah nama blok jangan ikut terhapus,
+           supaya nama desanya tetap bisa dicari ke peta. */
+        return b ? " "+b+" " : " ";
+      });
+    take(/\b(?:no\.?|nomor)\s*(\d+[A-Za-z]?)\b/i,
+      function(m,a){ return "No. "+a; });
+    /* Nama desa/kelurahan + kecamatan bila ditulis */
+    var desa="", kecamatan="";
+    var dm=work.match(/\b(?:desa|kelurahan|kel\.)\s+([A-Za-z][A-Za-z\-]*)(?:\s+([A-Za-z][A-Za-z\-]*))?/i);
+    if(dm){
+      var stop2={kecamatan:1,kec:1,kabupaten:1,kab:1,rt:1,rw:1,blok:1,dusun:1,dekat:1};
+      desa=dm[1];
+      if(dm[2] && !stop2[dm[2].toLowerCase()]) desa+=" "+dm[2];
+    }
+    var km=work.match(/\b(?:kecamatan|kec\.)\s+([A-Za-z][A-Za-z\-]*)/i);
+    if(km) kecamatan=km[1];
+    /* Sisa kata = nama tempat/desa/jalan yang dicari ke peta */
+    var rest=work
+      .replace(/\b(desa|kelurahan|kel\.|kecamatan|kec\.|kabupaten|kab\.|provinsi)\b/gi," ")
+      .replace(/[,.;:()]/g," ")
+      .replace(/\s+/g," ").trim();
+    /* Kata "des" sisa ketikan belum selesai jangan ikut dicari */
+    rest=rest.replace(/\b(des|kecamat|kecamata)\b/gi," ").replace(/\s+/g," ").trim();
+    var placeQuery=desa || rest;
+    var queries=[];
+    function addQ(q){
+      q=String(q||"").replace(/\s+/g," ").trim();
+      if(q.length>=3 && queries.indexOf(q)<0) queries.push(q);
+    }
+    if(desa){
+      addQ(desa+(kecamatan?", "+kecamatan:"")+", Kuningan");
+      addQ(desa+", Cilimus, Kuningan");
+      addQ(desa+", Kuningan, Jawa Barat");
+      if(blokName) addQ(blokName+", "+desa+", Kuningan");
+    }
+    addQ(rest);
+    if(rest && !/kuningan|cilimus|cirebon/i.test(rest)) addQ(rest+", Cilimus, Kuningan");
+    if(blokName && desa) addQ(blokName+", "+desa);
+    if(blokName && !desa){ addQ(blokName+", Cilimus, Kuningan"); addQ(blokName+", Kuningan"); addQ(blokName); }
+    addQ(raw.replace(/[,.;:]/g," "));
+    return {
+      raw:raw,
+      patokan:patokanParts.join(", "),
+      blokName:blokName,
+      desa:desa,
+      placeQuery:placeQuery,
+      queries:queries.slice(0,5),
+      isDetail:patokanParts.length>0
+    };
+  }
+  function localMatchesParsed(parsed){
+    var seen={}, out=[];
+    [parsed.placeQuery, parsed.desa, parsed.raw].forEach(function(q){
+      if(!q) return;
+      localMatches(q).forEach(function(p){
+        var k=p.label+"|"+p.lat+"|"+p.lng;
+        if(!seen[k]){ seen[k]=1; out.push(p); }
       });
     });
+    /* Nama desa lokal yang disebut di alamat detail langsung dipakai
+       sebagai titik desa terdekat, walau RT/RW/blok tidak ada di peta. */
+    if(parsed.isDetail){
+      var hay=normText(parsed.raw);
+      LOCAL_PLACES.forEach(function(p){
+        var names=[p.label].concat(String(p.aliases||"").split(" "));
+        var hit=names.some(function(n){
+          n=normText(n);
+          return n.length>=4 && (" "+hay+" ").indexOf(" "+n+" ")>=0;
+        });
+        if(hit){
+          var k=p.label+"|"+p.lat+"|"+p.lng;
+          if(!seen[k]){ seen[k]=1; out.unshift({label:p.label, lat:p.lat, lng:p.lng, address:p.area, local:true}); }
+        }
+      });
+    }
+    return out.slice(0,5);
+  }
+  function searchRemote(query){
+    var parsed=parseAddressQuery(query);
+    var queries=parsed.queries.length?parsed.queries:[query];
+    function one(q){
+      var base="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=7&addressdetails=1"
+        +"&countrycodes=id&accept-language=id&q="+encodeURIComponent(q);
+      /* Utamakan hasil di sekitar Cilimus–Kuningan–Cirebon. */
+      var bounded=base+"&viewbox=108.35,-6.55,108.68,-7.08&bounded=1";
+      return fetchJson(bounded, 9000).then(function(data){
+        var list=(data||[]).map(parseNominatim).filter(Boolean);
+        if(list.length) return list;
+        return fetchJson(base, 9000).then(function(data2){
+          return (data2||[]).map(parseNominatim).filter(Boolean);
+        });
+      });
+    }
+    function decorate(list){
+      return list.map(function(p){
+        if(parsed.patokan){
+          p.patokan=parsed.patokan;
+          p.address=(p.address?p.address+" · ":"")+"Patokan: "+parsed.patokan+" — titik desa terdekat, geser pin bila perlu";
+        }
+        return p;
+      });
+    }
+    var chain=Promise.resolve([]);
+    queries.forEach(function(q){
+      chain=chain.then(function(acc){
+        if(acc.length) return acc;
+        return one(q).catch(function(){ return []; });
+      });
+    });
+    return chain.then(decorate);
   }
   var PIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
@@ -4098,7 +4229,15 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       input.value=place.label;
       updateClearBtn(input);
       close(); setStatus("");
-      opts.onSelect({label:place.label, lat:place.lat, lng:place.lng, address:place.address||""});
+      if(place.patokan && opts.detailId){
+        var detail=$(opts.detailId);
+        if(detail && detail.value.indexOf(place.patokan)<0){
+          detail.value=detail.value.trim()
+            ? place.patokan+", "+detail.value.trim()
+            : place.patokan;
+        }
+      }
+      opts.onSelect({label:place.label, lat:place.lat, lng:place.lng, address:place.address||"", patokan:place.patokan||""});
     }
     function doSearch(){
       var q=input.value.trim();
@@ -4110,7 +4249,8 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
         setStatus("");
         return;
       }
-      var local=localMatches(q);
+      var parsedQ=parseAddressQuery(q);
+      var local=localMatchesParsed(parsedQ);
       renderLoading(local);
       searchRemote(q).then(function(remote){
         if(mySeq!==seq || input.value.trim()!==q) return;
@@ -4122,11 +4262,21 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
           if(!dup) merged.push(p);
         });
         merged=merged.slice(0,7);
+        if(parsedQ.patokan){
+          merged.forEach(function(p){
+            if(!p.patokan){
+              p.patokan=parsedQ.patokan;
+              p.address=(p.address?p.address+" · ":"")+"Patokan: "+parsedQ.patokan+" — titik desa terdekat, geser pin bila perlu";
+            }
+          });
+        }
         if(merged.length){
-          render(merged, "");
+          render(merged, parsedQ.patokan
+            ? "Alamat detailnya disimpan sebagai patokan: <b>"+escHtml(parsedQ.patokan)+"</b>. Pilih titik desa terdekat di atas, lalu geser pin di peta bila perlu."
+            : "");
           setStatus("Ketuk salah satu tempat di atas untuk memasang titiknya.");
         }else{
-          render([], "<b>Tempat tidak ketemu.</b> Coba nama desa, jalan, atau landmark lain — atau "+opts.manualHint+".");
+          render([], "<b>Alamat detailnya belum ada di peta gratis.</b> Coba tulis nama desanya saja (contoh: Sampora, Jalaksana, Cilimus) — RT/RW/blok tetap disimpan sebagai patokan untuk driver. Atau "+opts.manualHint+", lalu geser pin ke rumahnya.");
           setStatus("");
         }
       }).catch(function(){
@@ -4191,7 +4341,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
 
   /* search menu Pesan */
   attachPlaceSearch({
-    inputId:"pickupSearch", listId:"pickupSuggest", statusId:"searchStatus", clearId:"pickupClear",
+    inputId:"pickupSearch", listId:"pickupSuggest", statusId:"searchStatus", clearId:"pickupClear", detailId:"jemputDetail",
     manualHint:"ketuk peta manual atau pakai tombol GPS",
     onSelect:function(place){
       state.mode="pickup";
@@ -4199,20 +4349,20 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
         b.setAttribute("aria-pressed", b.getAttribute("data-mode")==="pickup"?"true":"false");
       });
       setPoint("pickup", place, true);
-      $("searchStatus").textContent="Titik jemput dipasang di "+place.label+". Sekarang cari atau periksa titik tujuannya.";
+      $("searchStatus").textContent="Titik jemput dipasang di "+place.label+(place.patokan?". Patokan "+place.patokan+" tersimpan — geser pin di peta bila perlu.":".")+" Sekarang cari atau periksa titik tujuannya.";
     }
   });
   attachPlaceSearch({
-    inputId:"destSearch", listId:"destSuggest", statusId:"searchStatus", clearId:"destClear",
+    inputId:"destSearch", listId:"destSuggest", statusId:"searchStatus", clearId:"destClear", detailId:"tujuanDetail",
     manualHint:"ketuk peta manual untuk menandai titik tujuan",
     onSelect:function(place){
       state.mode="dest";
       document.querySelectorAll(".mode-btn").forEach(function(b){
         b.setAttribute("aria-pressed", b.getAttribute("data-mode")==="dest"?"true":"false");
       });
-      $("tujuanDetail").value="";
+      if(!place.patokan) $("tujuanDetail").value="";
       setPoint("dest", place, true);
-      $("searchStatus").textContent="Tujuan dipasang di "+place.label+". Jarak, estimasi waktu, dan tarifnya tampil di bawah peta.";
+      $("searchStatus").textContent="Tujuan dipasang di "+place.label+(place.patokan?". Patokan "+place.patokan+" tersimpan — geser pin di peta bila perlu.":".")+" Jarak, estimasi waktu, dan tarifnya tampil di bawah peta.";
     }
   });
   $("swapBtn").addEventListener("click", function(){
@@ -6321,8 +6471,8 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
 
 
   /* ---------- update aplikasi (cek versi terbaru di GitHub) ---------- */
-  var APP_VERSION = "v4.4";
-  var APP_VERSION_CODE = 35;
+  var APP_VERSION = "v4.5";
+  var APP_VERSION_CODE = 36;
   var VERSION_JSON_URL = "https://raw.githubusercontent.com/triinwan69-cmyk/CilGo/main/version.json";
   var DEFAULT_APK_URL = "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk";
   var updateChecking = false;

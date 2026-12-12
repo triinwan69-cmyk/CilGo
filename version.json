@@ -1,6 +1,6 @@
 {
-  "version": "3.0",
-  "versionCode": 21,
-  "notes": "GoCil v3.0: sekarang bisa geser kiri-kanan antar menu Beranda, Pesan, Tarif, dan Lainnya.",
+  "version": "3.1",
+  "versionCode": 22,
+  "notes": "GoCil v3.1: estimasi waktu lebih realistis, lokasi driver live di peta, slide antar menu lebih smooth.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

@@ -16,6 +16,12 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
 
 public class MainActivity extends Activity {
 
@@ -41,6 +47,7 @@ public class MainActivity extends Activity {
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
         setContentView(webView);
+        webView.addJavascriptInterface(new OrderStatusBridge(), "GoCilAndroid");
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -128,6 +135,52 @@ public class MainActivity extends Activity {
         UpdateWorker.schedule(this);
         // Cek update + notifikasi status bar juga dijalankan di onResume,
         // jadi membuka GoCil dari recent apps tetap memicu pemeriksaan.
+    }
+
+
+    private class OrderStatusBridge {
+        @JavascriptInterface
+        public void notifyOrderStatus(String title, String body) {
+            runOnUiThread(() -> showOrderStatusNotification(title, body));
+        }
+    }
+
+    private void showOrderStatusNotification(String title, String body) {
+        try {
+            if (Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                            != PackageManager.PERMISSION_GRANTED) return;
+            NotificationManager manager = (NotificationManager)
+                    getSystemService(Context.NOTIFICATION_SERVICE);
+            if (manager == null || !manager.areNotificationsEnabled()) return;
+            String channelId = "gocil_order_status";
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel channel = new NotificationChannel(
+                        channelId, "Status Order GoCil",
+                        NotificationManager.IMPORTANCE_HIGH);
+                channel.setDescription("Order diterima, driver berangkat, tiba, selesai, atau dibatalkan");
+                manager.createNotificationChannel(channel);
+            }
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
+            PendingIntent pending = PendingIntent.getActivity(this, 4202, intent, flags);
+            Notification.Builder builder = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(this, channelId)
+                    : new Notification.Builder(this);
+            Notification notification = builder
+                    .setSmallIcon(R.drawable.ic_stat_cilgo)
+                    .setContentTitle(title == null ? "GoCil" : title)
+                    .setContentText(body == null ? "" : body)
+                    .setStyle(new Notification.BigTextStyle().bigText(body == null ? "" : body))
+                    .setContentIntent(pending)
+                    .setAutoCancel(true)
+                    .build();
+            notification.defaults |= Notification.DEFAULT_SOUND | Notification.DEFAULT_VIBRATE;
+            manager.notify(4202, notification);
+        } catch (Exception ignored) {
+        }
     }
 
     @Override

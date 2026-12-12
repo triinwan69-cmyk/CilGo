@@ -1,6 +1,1 @@
-{
-  "version": "3.1",
-  "versionCode": 22,
-  "notes": "GoCil v3.1: estimasi waktu lebih realistis, lokasi driver live di peta, slide antar menu lebih smooth.",
-  "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
-}
+{"downloadUrl":"https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk","notes":"GoCil v3.2: ikon pin driver dan kartu Driver di Tamcil diganti motor matic biru berspion berplat, tidak ada ikon sepeda.","version":"3.2","versionCode":23}

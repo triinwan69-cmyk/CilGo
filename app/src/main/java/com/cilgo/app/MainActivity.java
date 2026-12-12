@@ -24,6 +24,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!isOfficialSignature()) {
+            new AlertDialog.Builder(this)
+                    .setTitle("GoCil tidak resmi")
+                    .setMessage("APK ini bukan GoCil resmi atau sudah dimodifikasi. Demi keamanan, aplikasi ditutup. Install hanya GoCil resmi dari pemilik.")
+                    .setCancelable(false)
+                    .setPositiveButton("Tutup", (d, w) -> finish())
+                    .show();
+            return;
+        }
 
         // Simple & smooth: open straight to CilGo, no splash, no login,
         // and no permission popup until the user actually taps GPS.
@@ -37,8 +46,10 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setGeolocationEnabled(true);
-        settings.setAllowFileAccess(true);
-        settings.setAllowContentAccess(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setAllowContentAccess(false);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setBuiltInZoomControls(false);
@@ -168,6 +179,41 @@ public class MainActivity extends Activity {
         }
         return url.toString();
     }
+
+    // Cek tanda tangan resmi GoCil. APK modifikasi harus ditandatangani
+    // ulang dengan kunci lain, jadi fingerprint-nya berbeda dan ditolak.
+    private boolean isOfficialSignature() {
+        try {
+            android.content.pm.PackageInfo info;
+            if (Build.VERSION.SDK_INT >= 28) {
+                info = getPackageManager().getPackageInfo(getPackageName(),
+                        PackageManager.GET_SIGNING_CERTIFICATES);
+                android.content.pm.Signature[] sigs =
+                        info.signingInfo.getApkContentsSigners();
+                for (android.content.pm.Signature sig : sigs) {
+                    if (sha256(sig.toByteArray()).equals(OFFICIAL_SHA256)) return true;
+                }
+                return false;
+            } else {
+                info = getPackageManager().getPackageInfo(getPackageName(),
+                        PackageManager.GET_SIGNATURES);
+                for (android.content.pm.Signature sig : info.signatures) {
+                    if (sha256(sig.toByteArray()).equals(OFFICIAL_SHA256)) return true;
+                }
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    private static String sha256(byte[] data) throws Exception {
+        byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(data);
+        StringBuilder sb = new StringBuilder();
+        for (byte b : digest) sb.append(String.format("%02x", b));
+        return sb.toString();
+    }
+    private static final String OFFICIAL_SHA256 =
+            "5b241960d9fdcf345fb4620120077d570c3cdbdf5af4468cf57971c9d2885454";
 
     private long lastForegroundCheckMs = 0L;
     private int updateDialogShownForCode = -1;

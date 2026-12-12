@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setSupportZoom(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setSupportMultipleWindows(true);
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -67,6 +68,33 @@ public class MainActivity extends Activity {
                     }, 1001);
                 }
                 callback.invoke(origin, true, false);
+            }
+
+            // Link target="_blank" (mis. badge Tamcil ke Google Maps rute
+            // motor) dibuka di aplikasi luar, bukan jendela kosong WebView.
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog,
+                    boolean isUserGesture, android.os.Message resultMsg) {
+                WebView temp = new WebView(MainActivity.this);
+                temp.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v,
+                            WebResourceRequest request) {
+                        handleUrl(request.getUrl());
+                        return true;
+                    }
+                    @SuppressWarnings("deprecation")
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                        handleUrl(Uri.parse(url));
+                        return true;
+                    }
+                });
+                WebView.WebViewTransport transport =
+                        (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(temp);
+                resultMsg.sendToTarget();
+                return true;
             }
         });
 
@@ -329,6 +357,7 @@ public class MainActivity extends Activity {
                 || host.equals("maps.google.com")
                 || host.equals("www.google.com") && uri.getPath() != null && uri.getPath().startsWith("/maps")
                 || host.equals("maps.app.goo.gl")
+                || host.equals("share.google")
                 || host.equals("goo.gl")
                 || host.equals("github.com") && uri.getPath() != null && uri.getPath().contains("/releases/");
 

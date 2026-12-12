@@ -261,9 +261,12 @@ public final class UpdateChecker {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 NotificationChannel channel = new NotificationChannel(
                         CHANNEL_ID,
-                        "GoCil Update",
+                        Lang.tr(context, "Update GoCil", "GoCil Update", "Update GoCil"),
                         NotificationManager.IMPORTANCE_HIGH);
-                channel.setDescription("Notifikasi bila ada update aplikasi GoCil");
+                channel.setDescription(Lang.tr(context,
+                        "Notifikasi bila ada update aplikasi GoCil",
+                        "Notifications when a GoCil app update is available",
+                        "Notifikasi upami aya update aplikasi GoCil"));
                 channel.setShowBadge(true);
                 channel.enableLights(true);
                 manager.createNotificationChannel(channel);
@@ -277,8 +280,14 @@ public final class UpdateChecker {
                     openDownload,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-            String title = "Update GoCil v" + version + " tersedia";
-            String text = "Ketuk untuk download dan install update GoCil terbaru.";
+            String title = Lang.tr(context,
+                    "Update GoCil v" + version + " tersedia",
+                    "GoCil v" + version + " update available",
+                    "Update GoCil v" + version + " sayogi");
+            String text = Lang.tr(context,
+                    "Ketuk untuk download dan install update GoCil terbaru.",
+                    "Tap to download and install the latest GoCil update.",
+                    "Toel pikeun ngunduh sareng masang update GoCil panganyarna.");
 
             Notification.Builder builder;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

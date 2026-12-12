@@ -32,10 +32,13 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         if (!isOfficialSignature()) {
             new AlertDialog.Builder(this)
-                    .setTitle("GoCil tidak resmi")
-                    .setMessage("APK ini bukan GoCil resmi atau sudah dimodifikasi. Demi keamanan, aplikasi ditutup. Install hanya GoCil resmi dari pemilik.")
+                    .setTitle(Lang.tr(this, "GoCil tidak resmi", "Unofficial GoCil", "GoCil teu resmi"))
+                    .setMessage(Lang.tr(this,
+                            "APK ini bukan GoCil resmi atau sudah dimodifikasi. Demi keamanan, aplikasi ditutup. Install hanya GoCil resmi dari pemilik.",
+                            "This APK is not the official GoCil or has been modified. For security, the app will close. Install only the official GoCil from the owner.",
+                            "APK ieu sanés GoCil resmi atanapi parantos dimodifikasi. Demi kaamanan, aplikasi ditutup. Pasang ngan GoCil resmi ti pamilik."))
                     .setCancelable(false)
-                    .setPositiveButton("Tutup", (d, w) -> finish())
+                    .setPositiveButton(Lang.tr(this, "Tutup", "Close", "Tutup"), (d, w) -> finish())
                     .show();
             return;
         }
@@ -140,6 +143,11 @@ public class MainActivity extends Activity {
 
     private class OrderStatusBridge {
         @JavascriptInterface
+        public void setLanguage(String lang) {
+            Lang.set(MainActivity.this, lang);
+        }
+
+        @JavascriptInterface
         public void notifyOrderStatus(String title, String body) {
             runOnUiThread(() -> showOrderStatusNotification(title, body));
         }
@@ -156,9 +164,13 @@ public class MainActivity extends Activity {
             String channelId = "gocil_order_status";
             if (Build.VERSION.SDK_INT >= 26) {
                 NotificationChannel channel = new NotificationChannel(
-                        channelId, "Status Order GoCil",
+                        channelId,
+                        Lang.tr(this, "Status Order GoCil", "GoCil Order Status", "Status Order GoCil"),
                         NotificationManager.IMPORTANCE_HIGH);
-                channel.setDescription("Order diterima, driver berangkat, tiba, selesai, atau dibatalkan");
+                channel.setDescription(Lang.tr(this,
+                        "Order diterima, driver berangkat, tiba, selesai, atau dibatalkan",
+                        "Order accepted, driver on the way, arrived, completed, or cancelled",
+                        "Order katampi, driver indit, nepi, réngsé, atanapi dibatalkeun"));
                 manager.createNotificationChannel(channel);
             }
             Intent intent = new Intent(this, MainActivity.class);
@@ -327,12 +339,16 @@ public class MainActivity extends Activity {
                 }
                 updateDialogShownForCode = versionCode;
                 new AlertDialog.Builder(MainActivity.this)
-                        .setTitle("Update GoCil v" + version + " tersedia")
-                        .setMessage("Ada update GoCil terbaru. Izinkan notifikasi "
-                                + "CilGo supaya pemberitahuan update muncul di "
-                                + "status bar HP, atau download update-nya "
-                                + "sekarang.")
-                        .setPositiveButton("Download Update",
+                        .setTitle(Lang.tr(MainActivity.this,
+                                "Update GoCil v" + version + " tersedia",
+                                "GoCil v" + version + " update available",
+                                "Update GoCil v" + version + " sayogi"))
+                        .setMessage(Lang.tr(MainActivity.this,
+                                "Ada update GoCil terbaru. Izinkan notifikasi GoCil supaya pemberitahuan update muncul di status bar HP, atau download update-nya sekarang.",
+                                "A new GoCil update is available. Allow GoCil notifications so update alerts appear in your phone status bar, or download the update now.",
+                                "Aya update GoCil panganyarna. Izinkeun notifikasi GoCil supados bewara update muncul di status bar HP, atanapi unduh update-na ayeuna."))
+                        .setPositiveButton(Lang.tr(MainActivity.this,
+                                "Download Update", "Download Update", "Unduh Update"),
                                 new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
@@ -344,14 +360,14 @@ public class MainActivity extends Activity {
                                         }
                                     }
                                 })
-                        .setNeutralButton("Izinkan Notifikasi",
+                        .setNeutralButton(Lang.tr(MainActivity.this, "Izinkan Notifikasi", "Allow Notifications", "Izinkeun Notifikasi"),
                                 new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
                                         openNotificationSettings();
                                     }
                                 })
-                        .setNegativeButton("Nanti Saja", null)
+                        .setNegativeButton(Lang.tr(MainActivity.this, "Nanti Saja", "Later", "Engké Waé"), null)
                         .show();
             }
         });

@@ -1,6 +1,6 @@
 {
-  "version": "2.9",
-  "versionCode": 20,
-  "notes": "GoCil v2.9: Riwayat Pemesanan diperbaiki, contoh pesanan berlabel CONTOH bisa di-reset.",
+  "version": "3.0",
+  "versionCode": 21,
+  "notes": "GoCil v3.0: sekarang bisa geser kiri-kanan antar menu Beranda, Pesan, Tarif, dan Lainnya.",
   "downloadUrl": "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk"
 }

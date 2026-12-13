@@ -306,7 +306,7 @@ public class MainActivity extends Activity {
         return sb.toString();
     }
     private static final String OFFICIAL_SHA256 =
-            "5b241960d9fdcf345fb4620120077d570c3cdbdf5af4468cf57971c9d2885454";
+            "1de432a43faaeccf82a830730c22d0373864508d0a866c5b2b2e9a47a1411622";
 
     private long lastForegroundCheckMs = 0L;
     private int updateDialogShownForCode = -1;

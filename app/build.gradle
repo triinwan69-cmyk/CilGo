@@ -2,20 +2,36 @@ plugins {
     id 'com.android.application'
 }
 
-// Signing key tetap CilGo: keystore disimpan sebagai base64 teks
-// (app/cilgo.keystore.b64) supaya setiap build GitHub Actions memakai
-// sertifikat yang sama. Dengan begitu APK update bisa ditimpa langsung
-// tanpa uninstall versi lama. JANGAN ganti keystore ini; kalau diganti,
-// pelanggan harus uninstall dulu sekali lagi.
-def cilgoKeystore = new File(rootDir, 'app/cilgo-signing.keystore')
-def cilgoKeystoreB64 = new File(rootDir, 'app/cilgo.keystore.b64')
-if (cilgoKeystoreB64.exists()) {
-    cilgoKeystore.bytes = cilgoKeystoreB64.text.replaceAll('\\s', '').decodeBase64()
+// Signing GoCil v4.8+: keystore TIDAK disimpan di repo (kunci lama bocor
+// publik dan sudah dirotasi). Material signing hanya datang dari
+// GitHub Actions Secrets yang diteruskan workflow sebagai environment:
+//   GOCIL_KEYSTORE_B64, GOCIL_KEYSTORE_PASSWORD,
+//   GOCIL_KEY_ALIAS, GOCIL_KEY_PASSWORD
+// Build lokal memakai env yang sama, atau GOCIL_KEYSTORE_FILE yang
+// menunjuk file keystore privat di luar repo + GOCIL_KEYSTORE_PASSWORD.
+// Tanpa material signing build sengaja gagal, supaya APK dengan tanda
+// yang salah tidak pernah diterbitkan sebagai update resmi.
+def gocilKeystoreB64 = System.getenv('GOCIL_KEYSTORE_B64')
+def gocilKeystoreFile = System.getenv('GOCIL_KEYSTORE_FILE')
+def gocilStorePassword = System.getenv('GOCIL_KEYSTORE_PASSWORD')
+def gocilKeyAlias = System.getenv('GOCIL_KEY_ALIAS') ?: 'gocil'
+def gocilKeyPassword = System.getenv('GOCIL_KEY_PASSWORD') ?: gocilStorePassword
+def gocilKeystore = new File(rootDir, 'app/gocil-signing.keystore')
+if (gocilKeystoreB64) {
+    gocilKeystore.bytes = gocilKeystoreB64.replaceAll('\\s', '').decodeBase64()
+} else if (gocilKeystoreFile) {
+    gocilKeystore = new File(gocilKeystoreFile)
+}
+if (!gocilKeystore.exists() || !gocilStorePassword) {
+    throw new GradleException(
+        'Signing GoCil belum tersedia. Set GitHub Secrets ' +
+        'GOCIL_KEYSTORE_B64, GOCIL_KEYSTORE_PASSWORD, GOCIL_KEY_ALIAS, ' +
+        'GOCIL_KEY_PASSWORD, atau env lokal GOCIL_KEYSTORE_FILE + ' +
+        'GOCIL_KEYSTORE_PASSWORD.')
 }
 
 // Ikon launcher GoCil: PNG disimpan sebagai base64 teks
-// (app/gocil-icon.png.b64) lalu didekode ke drawable saat build,
-// pola yang sama dengan keystore di atas.
+// (app/gocil-icon.png.b64) lalu didekode ke drawable saat build.
 def gocilIconB64 = new File(rootDir, 'app/gocil-icon.png.b64')
 def gocilIconPng = new File(rootDir, 'app/src/main/res/drawable-nodpi/ic_launcher_image.png')
 if (gocilIconB64.exists()) {
@@ -31,16 +47,16 @@ android {
         applicationId "com.cilgo.app"
         minSdk 24
         targetSdk 34
-        versionCode 38
-        versionName "4.7"
+        versionCode 39
+        versionName "4.8"
     }
 
     signingConfigs {
         cilgo {
-            storeFile cilgoKeystore
-            storePassword 'CilGoTetap2026'
-            keyAlias 'cilgo'
-            keyPassword 'CilGoTetap2026'
+            storeFile gocilKeystore
+            storePassword gocilStorePassword
+            keyAlias gocilKeyAlias
+            keyPassword gocilKeyPassword
             storeType 'PKCS12'
         }
     }

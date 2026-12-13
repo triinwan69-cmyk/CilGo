@@ -1,0 +1,7 @@
+*.keystore
+*.jks
+app/gocil-signing.keystore
+app/cilgo-signing.keystore
+app/build/
+.gradle/
+local.properties

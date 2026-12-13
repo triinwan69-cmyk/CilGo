@@ -1755,7 +1755,7 @@
       <p class="ub-sub">Sekali klik langsung terdownload dari browser, lalu install menimpa versi lama — tidak perlu hapus aplikasi yang sekarang.</p>
     </div>
     <div class="ub-actions">
-      <a class="btn btn-sky" id="updateBannerDownload" href="https://gocil.vercel.app/CilGo.apk" target="_blank" rel="noopener">
+      <a class="btn btn-sky" id="updateBannerDownload" href="intent://gocil.vercel.app/CilGo.apk#Intent;scheme=https;action=android.intent.action.VIEW;end" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10 12 14.5 16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
         Download &amp; Install Update
       </a>
@@ -2812,7 +2812,7 @@ grant insert, update on public.driver_locations to authenticated;</pre>
         </div>
       </div>
       <div class="update-actions">
-        <a class="btn btn-wa" id="updateDownloadBtn" href="https://gocil.vercel.app/CilGo.apk" target="_blank" rel="noopener" hidden>
+        <a class="btn btn-wa" id="updateDownloadBtn" href="intent://gocil.vercel.app/CilGo.apk#Intent;scheme=https;action=android.intent.action.VIEW;end" target="_blank" rel="noopener" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10 12 14.5 16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
           Download &amp; Install Update
         </a>
@@ -6692,7 +6692,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
   var APP_VERSION = "v5.1";
   var APP_VERSION_CODE = 42;
   var VERSION_JSON_URL = "https://raw.githubusercontent.com/triinwan69-cmyk/CilGo/main/version.json";
-  var DEFAULT_APK_URL = "https://gocil.vercel.app/CilGo.apk";
+  var DEFAULT_APK_URL = "intent://gocil.vercel.app/CilGo.apk#Intent;scheme=https;action=android.intent.action.VIEW;end";
   var updateChecking = false;
   var knownUpdate = null; /* {label, notes, url} bila ada versi lebih baru */
   var bannerDismissed = false;
@@ -6711,7 +6711,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
   }
   function safeApkUrl(url){
     var u = String(url == null ? "" : url).trim();
-    if(u.indexOf("https://gocil.vercel.app/CilGo.apk") === 0) return u;
+    if(u.indexOf("https://gocil.vercel.app/CilGo.apk") === 0) return "intent://" + u.slice(8) + "#Intent;scheme=https;action=android.intent.action.VIEW;end";
     return DEFAULT_APK_URL;
   }
   function setUpdateStatus(kind, title, text, notes){

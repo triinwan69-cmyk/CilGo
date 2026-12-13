@@ -1755,7 +1755,7 @@
       <p class="ub-sub">Sekali klik langsung terdownload dari browser, lalu install menimpa versi lama — tidak perlu hapus aplikasi yang sekarang.</p>
     </div>
     <div class="ub-actions">
-      <a class="btn btn-sky" id="updateBannerDownload" href="https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk" target="_blank" rel="noopener">
+      <a class="btn btn-sky" id="updateBannerDownload" href="https://gocil.vercel.app/CilGo.apk" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10 12 14.5 16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
         Download &amp; Install Update
       </a>
@@ -2812,7 +2812,7 @@ grant insert, update on public.driver_locations to authenticated;</pre>
         </div>
       </div>
       <div class="update-actions">
-        <a class="btn btn-wa" id="updateDownloadBtn" href="https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk" target="_blank" rel="noopener" hidden>
+        <a class="btn btn-wa" id="updateDownloadBtn" href="https://gocil.vercel.app/CilGo.apk" target="_blank" rel="noopener" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10 12 14.5 16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>
           Download &amp; Install Update
         </a>
@@ -6119,7 +6119,9 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
         return;
       }
       if(t.getAttribute && t.getAttribute("data-order-status") != null){
-        updateOrderStatus(t.getAttribute("data-order-id"), t.getAttribute("data-order-status"));
+        var stKey=t.getAttribute("data-order-status");
+        if(stKey==="dibatalkan" && !window.confirm(window.__gocilT?window.__gocilT("Tandai pesanan ini DIBATALKAN? Pelanggan akan melihat status dibatalkan."): "Tandai pesanan ini DIBATALKAN? Pelanggan akan melihat status dibatalkan.")) return;
+        updateOrderStatus(t.getAttribute("data-order-id"), stKey);
         return;
       }
       if(t.getAttribute && t.getAttribute("data-chat-order") != null){
@@ -6401,8 +6403,11 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     $("btnDriverStop").hidden=!driverShare.active;
     $("driverCard").classList.toggle("is-sharing",driverShare.active);
   }
+  function canShareDriverLocation(){
+    return !!(sbSession && sbProfile && (currentIsOwner() || sbProfile.role==="driver" || sbProfile.driver_id));
+  }
   function sendDriverLocation(pos,isOnline){
-    if(!sbSession || !sbProfile || !currentIsOwner())
+    if(!canShareDriverLocation())
       return Promise.resolve(false);
     var driverId=sbProfile.id;
     return ensureFreshSession().then(function(ok){
@@ -6451,6 +6456,10 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       heading:(c.heading!=null && isFinite(c.heading) && c.speed!=null && c.speed>0.5)
         ? c.heading : null,
       accuracy:c.accuracy};
+    if(pos.accuracy && pos.accuracy>150){
+      $("driverShareMeta").textContent="Sinyal GPS belum akurat (±"+Math.round(pos.accuracy)+" m), menunggu posisi yang lebih tepat…";
+      return;
+    }
     driverShare.lastPos=pos;
     $("driverShareMeta").textContent="Posisi GPS: "+pos.lat.toFixed(6)+", "+pos.lng.toFixed(6)
       +(pos.accuracy ? " · akurasi ±"+Math.round(pos.accuracy)+" m" : "")
@@ -6465,12 +6474,12 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       ? "Sinyal GPS lagi lama dicari. Coba di tempat yang lebih terbuka, lalu mulai berbagi lagi ya."
       : "GPS belum bisa membaca posisimu. Coba mulai berbagi lagi sebentar ya.";
     driverShareMsg(msg,"err");
-    stopDriverSharing(false,true);
+    stopDriverSharing(true,true);
   }
   function startDriverSharing(){
     if(driverShare.active) return;
-    if(!sbSession || !sbProfile || !currentIsOwner()){
-      driverShareMsg("Mode Driver khusus owner. Masuk sebagai owner dulu ya.","err");
+    if(!canShareDriverLocation()){
+      driverShareMsg("Mode Driver khusus owner/driver terdaftar. Masuk sebagai owner/driver dulu ya.","err");
       return;
     }
     if(!navigator.geolocation){
@@ -6501,7 +6510,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
     }
     if(driverShare.heartbeat){ clearInterval(driverShare.heartbeat); driverShare.heartbeat=null; }
     updateDriverShareUI();
-    if(sendOffline && wasActive && sbSession && sbProfile && currentIsOwner()){
+    if(sendOffline && wasActive && canShareDriverLocation()){
       var pos=driverShare.lastPos ||
         {lat:PLACES.tamcil.lat,lng:PLACES.tamcil.lng,heading:null};
       /* Kirim langsung dengan sesi yang ada (keepalive) supaya tetap
@@ -6552,7 +6561,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
       if(u) return u;
     }
     return "https://www.google.com/maps/dir/?api=1&origin="+state.pickup.lat+","+state.pickup.lng
-      +"&destination="+state.dest.lat+","+state.dest.lng+"&travelmode=driving";
+      +"&destination="+state.dest.lat+","+state.dest.lng+"&travelmode=two-wheeler";
   }
 
   $("orderBtn").addEventListener("click", function(){
@@ -6578,8 +6587,24 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
         return;
       }
     }
+    if(state.dest.unknown){
+      err.textContent="Titik tujuan belum ditandai. Cari nama tujuan di kolom Tujuan, atau ketuk peta untuk menandai titiknya dulu ya.";
+      err.style.display="block";
+      return;
+    }
+    if(waktu==="Jadwalkan" && jadwal && new Date(jadwal).getTime() < Date.now() - 60000){
+      err.textContent="Tanggal & jam jemput sudah lewat. Pilih waktu yang akan datang, atau ganti ke \"Sekarang\".";
+      err.style.display="block";
+      $("jadwal").focus();
+      return;
+    }
     err.style.display="none";
     var est=estimate();
+    if(!(est.fare>0)){
+      err.textContent="Tarif belum bisa dihitung untuk rute ini. Periksa titik jemput dan tujuannya, lalu coba lagi ya.";
+      err.style.display="block";
+      return;
+    }
     var waktuText="Sekarang";
     if(waktu==="Jadwalkan" && jadwal){
       var d=new Date(jadwal);
@@ -6667,7 +6692,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
   var APP_VERSION = "v5.0";
   var APP_VERSION_CODE = 41;
   var VERSION_JSON_URL = "https://raw.githubusercontent.com/triinwan69-cmyk/CilGo/main/version.json";
-  var DEFAULT_APK_URL = "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk";
+  var DEFAULT_APK_URL = "https://gocil.vercel.app/CilGo.apk";
   var updateChecking = false;
   var knownUpdate = null; /* {label, notes, url} bila ada versi lebih baru */
   var bannerDismissed = false;
@@ -6686,7 +6711,7 @@ Pesan lewat WhatsApp: 0877-2419-2324</div>
   }
   function safeApkUrl(url){
     var u = String(url == null ? "" : url).trim();
-    if(u.indexOf("https://github.com/triinwan69-cmyk/CilGo/releases/download/") === 0) return u;
+    if(u.indexOf("https://gocil.vercel.app/CilGo.apk") === 0) return u;
     return DEFAULT_APK_URL;
   }
   function setUpdateStatus(kind, title, text, notes){

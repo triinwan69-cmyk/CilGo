@@ -54,7 +54,7 @@ public final class UpdateChecker {
     private static final String VERSION_URL =
             "https://raw.githubusercontent.com/triinwan69-cmyk/CilGo/main/version.json";
     private static final String FALLBACK_DOWNLOAD_URL =
-            "https://github.com/triinwan69-cmyk/CilGo/releases/download/apk-latest/CilGo.apk";
+            "https://gocil.vercel.app/CilGo.apk";
     // Channel BARU: importance channel lama (cilgo_update, DEFAULT) tidak
     // bisa dinaikkan programatis setelah dibuat, jadi pakai id baru HIGH.
     private static final String CHANNEL_ID = "cilgo_update_v2";
@@ -170,7 +170,7 @@ public final class UpdateChecker {
             final String serverVersion = parsedVersion.trim();
             String parsedUrl = parseStringField(json, "downloadUrl");
             if (parsedUrl == null
-                    || !parsedUrl.startsWith("https://github.com/triinwan69-cmyk/CilGo/")) {
+                    || !parsedUrl.startsWith("https://gocil.vercel.app/CilGo.apk")) {
                 parsedUrl = FALLBACK_DOWNLOAD_URL;
             }
             final String downloadUrl = parsedUrl;

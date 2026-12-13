@@ -428,7 +428,7 @@ public class MainActivity extends Activity {
                 || host.equals("maps.app.goo.gl")
                 || host.equals("share.google")
                 || host.equals("goo.gl")
-                || host.equals("github.com") && uri.getPath() != null && uri.getPath().contains("/releases/");
+                || host.equals("gocil.vercel.app");
 
         if (!external) {
             return false;

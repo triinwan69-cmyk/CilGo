@@ -1,1 +1,1 @@
-{"downloadUrl": "https://gocil.vercel.app/CilGo.apk", "notes": "GoCil v4.9: tombol konfirmasi/status owner di Riwayat diperbaiki. Owner OWNR-1 bisa mengubah Menunggu konfirmasi menjadi Order diterima, Driver berangkat, Driver tiba, Selesai, atau Dibatalkan.", "version": "4.9", "versionCode": 40}
+{"downloadUrl": "https://gocil.vercel.app/CilGo.apk", "notes": "GoCil v5.0: tombol Order diterima/status owner di Riwayat diperbaiki (owner OWNR-1 dikenali dari akun resmi), contoh/demo dihapus permanen, Riwayat hanya order nyata.", "version": "5.0", "versionCode": 41}
